@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>185区奔奔王国 · 王国调度</title>
+<style>
+:root{--ink:#203447;--muted:#667587;--line:#dbe3e9;--paper:#fff;--bg:#f3f6f8;--navy:#203c52;--teal:#176b62;--green:#146344;--greenbg:#e4f4e9;--red:#a12d34;--redbg:#fce8e8;--amber:#80590c;--amberbg:#fff1d4;--blue:#eaf1f8;--radius:12px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:8px;white-space:nowrap;font-weight:600}button:hover:not(:disabled){background:#f0f5f8;border-color:#a9bdc7}button:disabled{cursor:not-allowed;opacity:.4}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:not(:disabled){background:#12594f}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #75b8b0;outline-offset:2px}input,select{border:1px solid #cbd8e0;border-radius:7px;background:#fff;padding:7px 9px;min-height:36px;max-width:100%}select{cursor:pointer}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.02em;font-weight:720}h2{font-size:17px;font-weight:700}h3{font-size:15px}small,.muted{color:var(--muted);font-size:12px}.page{max-width:1380px;margin:auto;padding:0 24px 34px}.mast{background:var(--navy);color:#fff;padding:22px 0 24px;border-bottom:4px solid #60a99b}.mast .page{padding-bottom:0}.mast-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.17em;color:#b8d9d6;margin-bottom:4px}.mast .sub{color:#cad8e0;font-size:13px;margin-top:3px}.mast .period-chip{border:1px solid #ffffff50;border-radius:8px;padding:7px 12px;color:#fff;font-weight:650}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0}.toolbar .spacer{flex:1}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}.panel-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}.panel-body{padding:14px 16px}.fields{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;min-width:125px}.field label{font-size:12px;font-weight:650;color:var(--muted)}.field.grow{flex:1;min-width:170px}.field select,.field input{width:100%}.control-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.control-row .spacer{flex:1}.roster{border-top:1px solid var(--line);padding:12px 16px}details summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:9px}details summary::-webkit-details-marker{display:none}details summary::after{content:"▾";margin-left:auto;color:var(--muted)}details[open] summary::after{content:"▴"}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid var(--line);background:#f7f9fb;border-radius:5px;padding:1px 7px;font-weight:600}.tag.first{color:var(--teal);border-color:#a4d5cc;background:#eaf6f3}.roster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px;margin:12px 0}.ally-row{display:grid;grid-template-columns:36px minmax(55px,1fr) 34px 34px 34px;align-items:center;gap:4px}.ally-row button{padding:6px;font-size:14px}.ally-row input{min-width:0;width:100%}.add-row{display:flex;gap:7px;max-width:360px}.add-row input{flex:1;min-width:0}.tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:14px;align-items:start}.tables .panel{min-width:0}.tablewrap{overflow-x:auto}.allocation{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto}.allocation th,.allocation td{padding:8px 9px;text-align:left;border-bottom:1px solid #e9eef2;white-space:nowrap;vertical-align:middle}.allocation th{font-size:11px;font-weight:650;color:var(--muted);background:#f7f9fb;letter-spacing:.01em}.allocation tbody tr:last-child td{border-bottom:0}.allocation td:first-child{font-weight:650}.allocation td select{width:100%;min-width:80px;font-size:13px;padding:5px 6px;min-height:32px}.allocation .previous{color:var(--muted)}.allocation .old-loss{color:var(--red);background:var(--redbg);font-weight:650}.allocation .new-cell{background:var(--greenbg);color:var(--green);font-weight:650}.allocation .removed-cell{background:var(--redbg);color:var(--red);font-weight:650}.allocation .new-cell select{background:var(--greenbg);color:var(--green);border-color:#a9d3b5}.allocation .removed-cell select{background:var(--redbg);color:var(--red);border-color:#e1b4b6}.allocation .actual-col{background:#f0f5fa}.allocation .actual-diff{color:var(--amber);font-weight:650}.change{font-size:11px;font-weight:650;display:inline-block;border-radius:5px;padding:3px 6px}.change.keep,.change.none{color:var(--muted);background:#f1f4f7}.change.add{color:var(--green);background:var(--greenbg)}.change.cancel{color:var(--red);background:var(--redbg)}.change.transfer{color:var(--amber);background:var(--amberbg)}.notice{padding:10px 14px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}.notice.warning{color:var(--amber);background:var(--amberbg);border:1px solid #e9d39f}.notice.error{color:var(--red);background:var(--redbg);border:1px solid #edc2c2}.notice.ok{color:var(--teal);background:#eaf6f3;border:1px solid #c2e1da}.notice .spacer{flex:1}.instructions .panel-head{align-items:center}.instruction-head{display:flex;flex-direction:column;gap:2px}.instructions .panel-body{padding:14px}.instruction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ally-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}.ally-card-title{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--navy);color:#fff;font-size:14px;font-weight:650}.ally-card-title .suffix{font-size:11px;font-weight:500;color:#c9d8e1}.ally-card-title.first{background:var(--teal)}.ally-card-title.retired{background:#6b7782}.actions{width:100%;border-collapse:collapse;table-layout:fixed}.actions th,.actions td{padding:8px 8px;text-align:center;border-bottom:1px solid #e9eef2;vertical-align:middle;overflow-wrap:anywhere}.actions th{font-size:11px;font-weight:650;background:#f7f9fb}.actions th:first-child,.actions td:first-child{width:49px;font-weight:650;background:#f7f9fb}.actions td{font-size:13px;font-weight:550}.actions tr:last-child td{border-bottom:0}.actions .cancel{color:var(--red);background:var(--redbg);font-weight:700}.actions .add{color:var(--green);background:var(--greenbg);font-weight:700}.actions .keep{color:var(--ink)}.actions .empty{color:#9aa7b0}.actions th.cancel-head{color:var(--red)}.actions th.add-head{color:var(--green)}.action-empty{text-align:center;padding:15px;color:var(--muted)}.export-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.export-group select{min-width:110px}.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:15px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;background:var(--navy);color:white;box-shadow:0 5px 22px #19344622;border-radius:8px;z-index:100;max-width:calc(100% - 24px);font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}.toast.error{background:#9b3036}.hidden{display:none!important}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:950px){.tables{grid-template-columns:1fr}.instruction-grid{grid-template-columns:1fr 1fr}}@media(max-width:660px){.page{padding:0 10px 20px}.mast{padding:16px 0}.mast .page{padding:0 12px}.mast-row{gap:8px}h1{font-size:20px}.toolbar{gap:6px}.toolbar button{padding:8px 10px;font-size:12px}.toolbar .spacer{display:none}.panel-head,.panel-body{padding:11px}.roster{padding:10px 11px}.fields{gap:8px}.field{min-width:100px;flex:1}.field.grow{flex-basis:100%}.field select{font-size:13px}.allocation th,.allocation td{padding:7px 5px;font-size:12px}.allocation th{font-size:10px}.allocation td select{min-width:70px;font-size:12px}.allocation .change{font-size:10px;padding:3px 4px}.instruction-grid{grid-template-columns:1fr}.instructions .panel-body{padding:10px}.actions th,.actions td{padding:8px 5px}.export-group{width:100%}.export-group select{flex:1;min-width:90px}.notice{font-size:12px;padding:9px 10px}.tags{gap:3px}.tag{font-size:11px;padding:1px 5px}.footer{font-size:11px}.mast .period-chip{font-size:12px;padding:5px 8px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Kingdom command room — parchment, forest enamel, antique brass. */
+:root{--ink:#354539;--muted:#847b65;--line:#ded2b8;--paper:#fffcf2;--bg:#ede9db;--navy:#294e46;--teal:#3c6f57;--green:#2c6849;--greenbg:#e3f0d8;--red:#a2473c;--redbg:#f9e4db;--amber:#8b5c20;--amberbg:#f8edce;--blue:#edf0df;--radius:13px;--gold:#c8a15b;--deep:#26473f;--light:#fff9e8}
+body{background:radial-gradient(ellipse at 50% 0,#faf5e5 0,transparent 48%),repeating-linear-gradient(115deg,#bcae8210 0,#bcae8210 1px,transparent 1px,transparent 9px),#eee8d9;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:14px}
+.page{max-width:1420px}
+.mast{position:relative;overflow:hidden;background:linear-gradient(115deg,#294b40 0%,#38604e 52%,#29483c 100%);border-bottom:5px solid #bc9852;box-shadow:0 4px 14px #493c2920;padding:27px 0 29px}
+.mast::before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;background:repeating-linear-gradient(130deg,#ebd4a40d 0,#ebd4a40d 1px,transparent 1px,transparent 14px)}
+.mast::after{content:"";position:absolute;bottom:0;right:2%;width:350px;height:136px;opacity:.16;pointer-events:none;background:#dfca91;clip-path:polygon(0 100%,0 76%,5% 76%,5% 68%,11% 68%,11% 76%,16% 76%,16% 50%,20% 50%,20% 42%,25% 42%,25% 50%,30% 50%,30% 76%,37% 76%,37% 64%,42% 64%,42% 76%,48% 76%,48% 32%,53% 32%,53% 22%,58% 22%,58% 32%,63% 32%,63% 22%,68% 22%,68% 32%,73% 32%,73% 76%,79% 76%,79% 62%,84% 62%,84% 76%,89% 76%,89% 48%,94% 48%,94% 39%,100% 39%,100% 100%)}
+.mast .page{position:relative;z-index:1}.brand-lockup{display:flex;align-items:center;gap:16px}.royal-crest{width:62px;height:73px;filter:drop-shadow(0 3px 2px #102d3550);flex:none}.eyebrow{letter-spacing:.16em;color:#e8c884;font-size:11px;font-weight:750}
+h1{font-size:29px;font-weight:800;letter-spacing:.04em;color:#fff5d9;text-shadow:0 2px 0 #1b3a34}.mast .sub{color:#e3ddbc;letter-spacing:.13em;margin-top:5px}
+.mast-right{position:relative;padding:9px 22px 10px;background:#28493d;border:1px solid #b99656;border-radius:5px;box-shadow:inset 0 0 0 3px #e2c48415,0 3px 0 #1c372f66;min-width:124px;text-align:center;color:#f3d69b}.period-ribbon-label{font-size:10px;letter-spacing:.3em;color:#d4bd8f}.mast .period-chip{font-size:18px;border:none;padding:1px 0 0;letter-spacing:.04em;color:#fff1c8}
+.toolbar{padding:18px 0;gap:8px}.toolbar button{box-shadow:0 2px 0 #c8baa35c}
+button{background:linear-gradient(#fffcf3,#f2e9d2);border:1px solid #cbb58b;border-bottom-color:#b49b70;color:#5c513d;border-radius:8px;font-weight:700;transition:background .15s,transform .15s;box-shadow:0 1px 1px #624c2110}
+button:hover:not(:disabled){background:#fff6dd;border-color:#b99b62;transform:translateY(-1px)}
+button.primary{background:linear-gradient(#5b8b66,#3d6b51);border:1px solid #3d6b51;border-bottom:3px solid #2b503c;color:#fffae9;text-shadow:0 1px 1px #20452d77;box-shadow:0 2px 4px #3f593328}
+button.primary:hover:not(:disabled){background:#477c57}
+input,select{background:#fffdf5;border:1px solid #d6c6a7;color:var(--ink);border-radius:7px}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d2b26c}
+.panel{border:1px solid #d4c39d;background:#fffcf3;box-shadow:0 3px 12px #76613d0a;overflow:hidden}
+.panel-head{background:linear-gradient(90deg,#f6edda,#fffaf0);border-bottom:1px solid #ddcca6;padding:14px 17px}
+.panel-head h2{font-weight:800;color:#3c5846;letter-spacing:.045em}.building-heading{display:flex;align-items:center;gap:8px}.building-heading svg{width:31px;height:31px;flex:none}.quantity{color:#9a8050;font-weight:700;border:1px solid #d9c79f;border-radius:5px;padding:3px 7px;background:#fff8e6}
+.field label{color:#87734e;font-weight:700;letter-spacing:.03em}.roster{border-top:1px solid #e1d4b9;background:#faf5e7;padding:13px 17px}.roster summary{flex-wrap:wrap;align-items:center;gap:9px}.roster-label{color:#47614a;font-weight:800;letter-spacing:.06em}.tags{flex:1;min-width:80px;gap:6px}.tag{display:inline-flex;align-items:center;gap:5px;color:#675c43;background:#f0e7d2;border-color:#daceb1;font-size:12px;padding:3px 8px}.tag b{font-size:10px;color:#9e8658}.tag.first{background:#e5ecd6;color:#3c6d45;border-color:#b7c89b}.tag.first b{color:#6a985e}
+.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:15px 0}
+.ally-row{grid-template-columns:52px minmax(0,1fr);gap:8px 12px;padding:12px;border:1px solid #e1d3b6;border-radius:10px;background:#fffaf0;align-items:center}
+.ally-row.first-rank{border-color:#b4b98a;background:#f4f6e7}.rank-emblem{grid-row:1 / span 2;align-self:center;width:44px;height:53px;display:flex;flex-direction:column;justify-content:center;align-items:center;clip-path:polygon(4% 0,96% 0,96% 68%,50% 100%,4% 68%);background:#b89b67;color:#fff9e9;font-weight:800;line-height:1.05}.rank-emblem span{font-size:22px}.rank-emblem small{font-size:10px;color:#fff4d4}.first-rank .rank-emblem{background:#5f8253}
+.ally-fields{display:flex;flex-direction:column;gap:3px;min-width:0}.ally-fields label{font-size:11px;color:#927c52;font-weight:700}.ally-fields input{width:100%;font-weight:750}
+.ally-controls{display:flex;gap:6px;flex-wrap:wrap;grid-column:2}.ally-controls button{font-size:12px;padding:5px 9px;min-height:29px}.ally-controls .remove-ally{color:#a2473c}.add-row{max-width:none;display:grid;grid-template-columns:minmax(90px,230px) auto;justify-content:start;gap:5px 7px;margin-top:6px}.add-row label{grid-column:1/-1;color:#8d764b;font-size:11px;font-weight:700}
+.allocation th{background:#f4ecd9;color:#857653;font-weight:750}.allocation td{border-bottom:1px solid #eae0ca;padding-top:9px;padding-bottom:9px}.allocation td:first-child{font-weight:800;color:#695b3a}.allocation tbody tr:nth-child(even){background:#faf5e9}.allocation .previous{color:#8a806a}.allocation .old-loss{background:var(--redbg);color:var(--red)}.allocation .new-cell{background:#e4efd9;color:#3f6b44}.allocation .new-cell select{background:#eff7e7;color:#3f6b44;border-color:#a9c291}.allocation .removed-cell select{background:#fbe8df;border-color:#ddafa0;color:var(--red)}.allocation .actual-col{background:#f2efd9}.allocation .confirmed-actual select{background:#edf4dc;border-color:#b3c18d;color:#3c6841;font-weight:750}.allocation .actual-diff{color:#9a712d}
+.change{border:1px solid transparent}.change.keep,.change.none{background:#efe9d8;color:#8d7d60}.change.add{border-color:#bbd1a5}.change.cancel{border-color:#e3b7a6}.change.transfer{border-color:#e1ca93}
+.notice.ok{background:#eaf0da;border-color:#c5d0a7;color:#52714a}.notice.warning{background:#fbefcf;border-color:#e1c993;color:#8b692e}.notice.error{background:#fae8df;border-color:#e7bbab;color:#a2473c}
+.control-row h2{font-weight:800;color:#4c5e43}.battle-hint{font-size:12px;color:#896b35;margin:0 0 9px;background:#faf0d5;border-left:3px solid #c7a15c;padding:8px 11px;border-radius:3px}
+.instructions .panel-head{background:linear-gradient(90deg,#f2e7ce,#fbf6e7);border-top:3px solid #c7a15c}.instruction-grid{gap:14px}.ally-card{border:1px solid #cbbb97;border-radius:9px;background:#fffdf4;box-shadow:0 2px 6px #6e5c3110}.ally-card-title{background:linear-gradient(90deg,#536a58,#657b60);padding:11px 14px;color:#fff7dd;font-size:15px;border-bottom:3px solid #c4a66c;letter-spacing:.025em}.ally-card-title.first{background:linear-gradient(90deg,#3a674a,#58865a);border-bottom-color:#e0bf72}.ally-card-title.retired{background:#817767}.ally-card-title .suffix{color:#f1e6c9}.actions th{background:#f1e9d6;color:#776746}.actions th:first-child,.actions td:first-child{background:#f5eedc;color:#71603b}.actions th,.actions td{border-bottom-color:#e9dec5;padding:11px 7px}.actions td{font-size:14px;font-weight:700}.actions .cancel{color:#a2473c;background:#fae9df}.actions .add{color:#3a7048;background:#e7f0d9}.actions .empty{color:#b7ac95}.actions th.cancel-head{color:#a2473c}.actions th.add-head{color:#497446}
+.footer{color:#90846a}.toast{background:#355d48;border:1px solid #c8a15b;color:#fff5df}
+@media(max-width:660px){.mast{padding:17px 0 19px}.brand-lockup{gap:9px}.royal-crest{width:42px;height:50px}.eyebrow{font-size:9px;letter-spacing:.07em}h1{font-size:21px}.mast .sub{font-size:11px;letter-spacing:.07em}.mast-right{padding:5px 10px;min-width:75px}.period-ribbon-label{font-size:9px;letter-spacing:.1em}.mast .period-chip{font-size:13px}.mast::after{width:190px;height:95px}.toolbar{padding:12px 0}.panel-head{padding:11px}.roster{padding:10px 11px}.roster-grid{grid-template-columns:1fr}.ally-row{padding:10px;gap:7px 9px}.tag{font-size:11px;padding:2px 5px}.roster-label{font-size:13px}.allocation td{padding:7px 5px}.building-heading svg{width:25px;height:25px}.actions th,.actions td{padding:9px 4px}.actions td{font-size:13px}}
+
+
+/* Three functional chambers; retain the royal command theme. */
+.module-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.module-tab{display:flex;align-items:center;text-align:left;gap:12px;white-space:normal;padding:13px 16px;background:#fdf7e8;border:1px solid #d3c099;min-width:0;box-shadow:0 2px 0 #cab99650}
+.module-tab>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.module-tab strong{font-size:15px;letter-spacing:.02em}.module-tab small{font-size:11px;color:#96815a;font-weight:500}.tab-num{width:34px;height:39px;display:grid;place-items:center;background:#d5bf8c;color:#fff8e3;font-size:13px;font-weight:800;clip-path:polygon(0 0,100% 0,100% 68%,50% 100%,0 68%);flex:none}
+.module-tab.active,.module-tab.active:hover{background:linear-gradient(115deg,#416b4e,#5a8156);color:#fff4d6;border:1px solid #56764c;border-bottom:3px solid #c8a15b;transform:none}
+.module-tab.active small{color:#e2e4c1}.module-tab.active .tab-num{background:#e0be74;color:#405a3c}.module-copy{color:#74674d;font-size:13px}.toolbar-stage{color:#7c6d4e;font-weight:700;font-size:12px}.basis-label{font-size:12px;color:#6c7953;background:#e9edda;padding:4px 9px;border:1px solid #c9d0ad;border-radius:5px}.schedule-title{margin:0 0 10px}.module-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f9f2df;border:1px solid #d6c6a2;border-radius:9px;padding:13px 15px;margin-bottom:14px;flex-wrap:wrap}.module-bottom button{margin-left:auto}.battle-tables .allocation{table-layout:fixed}.battle-tables .allocation th:first-child{width:32%}.battle-tables .allocation select{min-height:37px;padding:7px 9px}.battle-tables .allocation td{padding:10px 14px}.battle-tables .allocation th{padding:10px 14px}.battle-tables .allocation td:last-child{background:#f7f2e1}.schedule-fields .field.grow{max-width:380px}.schedule-fields .field{min-width:125px}.allocation .locked-plan{font-weight:700;color:#6e7a54}.historical-label{font-size:12px;color:#9b8050}.allocation select:disabled{opacity:.68}.module-nav button:focus-visible{outline-offset:3px}
+@media(max-width:660px){.module-nav{gap:6px}.module-tab{padding:10px 6px;gap:5px;flex-direction:column;text-align:center;align-items:center}.module-tab strong{font-size:12px;white-space:nowrap}.module-tab small{display:none}.tab-num{width:25px;height:28px;font-size:10px}.module-bottom{padding:10px}.module-bottom button{width:100%;margin:0}.battle-tables .allocation td,.battle-tables .allocation th{padding:9px 11px}.schedule-fields .field.grow{max-width:none}.schedule-fields .field{min-width:96px}.toolbar-stage{width:100%;font-size:11px}}
+
+
+.author-credit{margin-top:12px;padding-top:12px;border-top:1px solid #d8c8a7;text-align:center;color:#8a7b60;font-size:12px;line-height:1.8}.author-credit p:first-child{font-weight:650;color:#786640}
+</style>
+</head>
+<body>
+<header class="mast"><div class="page"><div class="mast-row"><div><div class="brand-lockup"><svg class="royal-crest" viewBox="0 0 68 80" aria-hidden="true"><path d="M4 5 34 1 64 5v35c0 17-10 28-30 38C14 68 4 57 4 40Z" fill="#e5bb69" stroke="#f8e3ab" stroke-width="1.5"/><path d="M9 10 34 6l25 4v30c0 14-8 24-25 33C17 64 9 54 9 40Z" fill="#305b4f" stroke="#8b6f39" stroke-width="1.4"/><path d="M19 47V27h6v-6h6v6h6v-6h6v6h6v20H19Z" fill="#f3dd9e"/><path d="M30 47V36a4 4 0 0 1 8 0v11" fill="#305b4f"/><path d="M34 19V10l11 3-11 4M16 51h36" fill="#e5bb69" stroke="#e5bb69" stroke-width="2" stroke-linecap="round"/></svg><div><div class="eyebrow">王国事务所 · KINGDOM COMMAND</div><h1 id="brand">185区奔奔王国</h1><p class="sub">要塞与遗迹 · 联盟调度</p></div></div></div><div class="mast-right"><div class="period-ribbon-label">征战纪元</div><div class="period-chip" id="periodChip"></div></div></div></div></header>
+<main class="page">
+  <div class="toolbar" id="toolbar">
+    <button id="importBtn">导入存档</button><input type="file" id="fileInput" accept=".json,application/json" class="visually-hidden" tabindex="-1">
+    <button id="saveBtn">保存本期 JSON</button>
+    <button id="undoBtn" disabled>撤销</button>
+    <span class="spacer"></span><span class="toolbar-stage" id="toolbarStage"></span>
+  </div>
+  <section class="panel">
+    <div class="panel-body fields">
+      <div class="field grow"><label for="kingdom">王国名称</label><input id="kingdom" maxlength="40"></div>
+      
+      
+    </div>
+    <details class="roster" id="rosterDetails">
+      <summary><span class="roster-label">联盟名册</span><span class="tags" id="rosterTags"></span></summary>
+      <div id="rosterRows" class="roster-grid"></div>
+      <div class="add-row"><label for="newAlliance">招募 / 新增联盟</label><input id="newAlliance" maxlength="20" placeholder="新增联盟名称" aria-label="新增联盟名称"><button id="addBtn">＋ 添加</button></div>
+    </details>
+  </section>
+
+  <nav class="module-nav" aria-label="功能模块">
+    <button class="module-tab" data-view="init"><span class="tab-num">01</span><span><strong>战果初始化</strong><small>任意一期建立起点</small></span></button>
+    <button class="module-tab" data-view="schedule"><span class="tab-num">02</span><span><strong>报名调度</strong><small>分配建筑与操作指令</small></span></button>
+    <button class="module-tab" data-view="settle"><span class="tab-num">03</span><span><strong>本期结算</strong><small>确认占领并进入下一期</small></span></button>
+  </nav>
+  <section id="initModule" class="hidden" aria-label="战果初始化">
+    <section class="panel">
+      <div class="panel-head"><h2>建立起始战果</h2><div class="control-row"><label for="initPeriod" class="muted">已结束期数</label><select id="initPeriod"></select></div></div>
+      <div class="panel-body"><p class="module-copy">只填写这一期的实际占领归属。确认后以该期为新起点，自动生成下一期报名。</p></div>
+    </section>
+    <div class="tables battle-tables" id="initTables"></div>
+    <div class="module-bottom"><span id="initSummary" class="muted"></span><button class="primary" id="confirmInit">确认战果并进入下一期 →</button></div>
+  </section>
+  <section id="scheduleModule" aria-label="报名调度">
+    <section class="panel">
+      <div class="panel-body fields schedule-fields">
+        <div class="field"><label for="period">报名期数</label><select id="period"></select></div>
+        <div class="field grow"><label for="strategy">分配策略</label><select id="strategy"><option value="strict">1. 严格盟排优先</option><option value="first">2. 仅一盟优先</option></select></div>
+        <button class="primary" id="autoBtn">重新推荐报名</button>
+        <button id="nextBtn">本期结算 →</button>
+      </div>
+    </section>
+    <div id="notice" aria-live="polite"></div>
+    <div class="control-row schedule-title"><h2>本期报名安排</h2><span class="spacer"></span><span class="basis-label" id="basisLabel"></span></div>
+    <div class="tables" id="tables"></div>
+    <section class="panel instructions">
+      <div class="panel-head">
+        <div class="instruction-head"><h2>联盟作战指令</h2><small id="instructionSubtitle"></small></div>
+        <div class="export-group">
+          <button class="primary" id="exportAll">导出全区图片</button>
+          <select id="exportAlliance" aria-label="选择单盟"></select>
+          <button id="exportOne">导出单盟图片</button>
+        </div>
+      </div>
+      <div class="panel-body"><div class="instruction-grid" id="instructionGrid"></div></div>
+    </section>
+  </section>
+  <section id="settleModule" class="hidden" aria-label="本期结算">
+    <section class="panel"><div class="panel-head"><h2 id="settleTitle">本期结算</h2><div class="control-row"><label for="settlePeriod" class="muted">结算期数</label><select id="settlePeriod"></select></div></div>
+      <div class="panel-body"><p class="module-copy" id="settleCopy">默认按本期报名占领，只需修改实际战果不同的建筑。</p></div>
+    </section>
+    <div id="settleNotice"></div>
+    <div class="tables battle-tables" id="settleTables"></div>
+    <div class="module-bottom"><span id="settleSummary" class="muted"></span><button class="primary" id="confirmSettle">确认结算并进入下一期 →</button></div>
+  </section>
+  <div class="footer"><span id="localStatus">本机自动保存 · JSON 可跨设备恢复</span><span>4 座要塞 · 12 座遗迹 · 共 8 期</span></div>
+  <div class="author-credit"><p>作者：可爱多</p><p>注：如使用过程中有BUG请联系可爱多</p></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+
+"use strict";
+const STORAGE="benben-registration-v1";
+const TYPES=["fort","ruin"], LABEL={fort:"要塞",ruin:"遗迹"}, SIZE={fort:4,ruin:12};
+const VERSION=1, FORMAT="benben-kingdom-registration", WORKFLOW=3;
+const blank=(v="")=>({fort:Array(4).fill(v),ruin:Array(12).fill(v)});
+const copy=o=>JSON.parse(JSON.stringify(o));
+const count=(a,v)=>a.reduce((n,x)=>n+(x===v),0);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const freshRecord=()=>({plan:blank(),actual:blank(null),manual:false,settled:false,origin:"plan"});
+function actualOf(r){return Object.fromEntries(TYPES.map(t=>[t,r.plan[t].map((v,i)=>r.actual[t][i]===null?v:r.actual[t][i])]))}
+function recAt(st,p=st.period){return st.records[String(p)]}
+function baseline(st,p=st.period){
+  // No recursive replay of earlier phases. Only the immediately preceding,
+  // explicitly settled result is authoritative.
+  if(p===1&&st.anchor===0)return{ready:true,actual:blank(),period:0,source:"first"};
+  const prev=recAt(st,p-1);
+  if(p>st.anchor&&prev&&prev.settled)return{ready:true,actual:actualOf(prev),period:p-1,source:"settled"};
+  return{ready:false,actual:blank(),period:p-1,source:"missing"};
+}
+function isDirect(st){return !baseline(st).ready}
+function makeInitDraft(st,p){
+  const r=recAt(st,p);
+  const hasBattle=r&&(r.settled||TYPES.some(t=>r.actual[t].some(v=>v!==null)));
+  return{period:p,actual:hasBattle?actualOf(r):blank(),dirty:false};
+}
+function makeSettleDraft(st,p=st.period){
+  const r=recAt(st,p);
+  return{period:p,actual:r?actualOf(r):blank(),dirty:false};
+}
+function ensureSettleDraft(st){
+  if(!st.settleDraft||st.settleDraft.period!==st.period)st.settleDraft=makeSettleDraft(st);
+}
+function currentLists(st,id){
+  const r=recAt(st),actual=actualOf(r);
+  return Object.fromEntries(TYPES.map(t=>[t,{
+    plan:r.plan[t].flatMap((v,i)=>v===id?[i+1]:[]),
+    actual:actual[t].flatMap((v,i)=>v===id?[i+1]:[])
+  }]));
+}
+function allocateType(prev,ids,strategy){
+  const n=prev.length,out=Array(n).fill(""),rank=new Map(ids.map((id,i)=>[id,i]));
+  const caps=ids.map(id=>Math.min(n,count(prev,id)+1));
+  if(strategy==="strict"){
+    let left=n;
+    const quotas=caps.map(cap=>{const q=Math.min(left,cap);left-=q;return q});
+    // Preserve inherited buildings first, then fill each alliance's quota.
+    ids.forEach((id,k)=>{
+      let need=quotas[k];for(let i=0;i<n&&need;i++)if(prev[i]===id){out[i]=id;need--}
+    });
+    ids.forEach((id,k)=>{
+      let need=quotas[k]-count(out,id);
+      const slots=out.map((v,i)=>v===""?i:-1).filter(i=>i>=0)
+        .sort((a,b)=>Number(prev[a]!==""&&rank.has(prev[a]))-Number(prev[b]!==""&&rank.has(prev[b]))||a-b);
+      for(const i of slots){if(need<=0)break;out[i]=id;need--}
+    });
+  }else{
+    // First alliance grows by at most one; protect other active alliances' holdings.
+    for(let i=0;i<n;i++)if(rank.has(prev[i]))out[i]=prev[i];
+    const first=ids[0];
+    if(count(out,first)<caps[0]){
+      let i=out.findIndex(x=>!x);
+      if(i<0){
+        const candidates=out.map((x,j)=>x!==first?j:-1).filter(j=>j>=0)
+          .sort((a,b)=>rank.get(out[b])-rank.get(out[a])||a-b);
+        i=candidates[0]??-1;
+      }
+      if(i>=0)out[i]=first;
+    }
+    // Other alliances claim only unassigned buildings, at most one new each.
+    ids.slice(1).forEach((id,k)=>{
+      if(count(out,id)<caps[k+1]){const i=out.indexOf("");if(i>=0)out[i]=id}
+    });
+  }
+  return out;
+}
+
+function allocate(st){
+  const r=recAt(st),prev=baseline(st);
+  if(!r||r.settled||!prev.ready)return false;
+  r.plan=Object.fromEntries(TYPES.map(t=>[t,allocateType(prev.actual[t],st.active,st.strategy)]));
+  r.actual=blank(null);r.manual=false;
+  if(st.settleDraft?.period===st.period)st.settleDraft=null;
+  return true;
+}
+function newBase(catalog,active){
+  return{version:VERSION,format:FORMAT,battleSync:"linked",workflow:WORKFLOW,
+    kingdom:"185区奔奔王国",strategy:"strict",period:1,anchor:0,nextId:5,
+    catalog,active,records:{"1":freshRecord()},view:"schedule",initDraft:null,settleDraft:null};
+}
+function createState(){
+  const catalog=["BIG","UPY","QWQ","AAA"].map((name,i)=>({id:"a"+(i+1),name}));
+  const st=newBase(catalog,catalog.map(a=>a.id));allocate(st);return st;
+}
+function startAt(st,p,result){
+  // Reset to a new verified historical anchor; do not fabricate periods 1..p-1.
+  const r=freshRecord();
+  r.plan=copy(result);r.actual=copy(result);r.settled=true;r.origin="initial";r.manual=true;
+  st.anchor=p;st.records={[String(p)]:r};st.period=p;st.initDraft=null;st.settleDraft=null;
+  if(p<8){openPlan(st,p+1);st.view="schedule"}
+  else{st.view="settle";ensureSettleDraft(st)}
+}
+function openPlan(st,p){
+  if(p<1||p>8||!baseline(st,p).ready)return false;
+  st.period=p;
+  if(!recAt(st,p)){st.records[String(p)]=freshRecord();allocate(st)}
+  st.view="schedule";return true;
+}
+function commitSettlement(st,result){
+  const p=st.period,r=recAt(st);
+  if(!r)return false;
+  if(!baseline(st).ready&&r.origin!=="initial"){
+    startAt(st,p,result);return true;
+  }
+  // Positive capture establishes registration. A lost battle never erases a registration.
+  for(const t of TYPES)result[t].forEach((id,i)=>{if(id)r.plan[t][i]=id});
+  r.actual=copy(result);r.settled=true;r.manual=true;
+  for(const k of Object.keys(st.records))if(Number(k)>p)delete st.records[k];
+  st.settleDraft=null;
+  if(p<8)openPlan(st,p+1);
+  else{st.view="settle";ensureSettleDraft(st)}
+  return true;
+}
+function validation(st){
+  const r=recAt(st),prev=baseline(st),issues=[];
+  if(!r||!prev.ready){issues.push("请先确认上一期实际战果");return issues}
+  for(const t of TYPES){
+    for(const id of [...new Set(r.plan[t].filter(v=>v&&!st.active.includes(v)))])
+      issues.push(nameOf(st,id)+" 已移除，请调整"+LABEL[t]+"报名");
+    for(const id of st.active){
+      const adds=r.plan[t].filter((v,i)=>v===id&&prev.actual[t][i]!==id).length;
+      if(adds>1)issues.push(`${nameOf(st,id)} 新增${LABEL[t]} ${adds}座（最多1座）`);
+    }
+  }return issues;
+}
+function nameOf(st,id){return id?(st.catalog.find(a=>a.id===id)?.name||id):"不报名"}
+function instructionFor(st,id){
+  const r=recAt(st),prev=baseline(st);
+  return Object.fromEntries(TYPES.map(t=>{
+    const cancel=[],add=[],keep=[];
+    r.plan[t].forEach((v,i)=>{
+      const old=prev.actual[t][i];
+      if(old===id&&v!==id)cancel.push(i+1);
+      if(old!==id&&v===id)add.push(i+1);
+      if(old===id&&v===id)keep.push(i+1);
+    });return[t,{cancel,add,keep}]
+  }));
+}
+function instructionIds(st){
+  const prev=baseline(st),r=recAt(st);
+  const related=new Set([...prev.actual.fort,...prev.actual.ruin,...r.plan.fort,...r.plan.ruin].filter(Boolean));
+  return [...st.active,...st.catalog.filter(a=>!st.active.includes(a.id)&&related.has(a.id)).map(a=>a.id)];
+}
+function listText(a){return a.length?a.map(n=>n+"号").join("、"):"—"}
+function importCheck(raw){
+  const fail=m=>{throw new Error(m)};
+  if(!raw||typeof raw!=="object"||raw.version!==VERSION||raw.format!==FORMAT)fail("不是本工具支持的 JSON 存档");
+  if(typeof raw.kingdom!=="string"||!raw.kingdom.trim()||raw.kingdom.length>40)fail("王国名称无效");
+  if(!["strict","first"].includes(raw.strategy))fail("分配策略无效");
+  if(!Number.isInteger(raw.period)||raw.period<1||raw.period>8)fail("期数无效");
+  if(!Array.isArray(raw.catalog)||raw.catalog.length<1||raw.catalog.length>500)fail("联盟记录无效");
+  const ids=new Set(),names=new Set();
+  const catalog=raw.catalog.map(a=>{
+    if(!a||typeof a.id!=="string"||!/^a[1-9]\d{0,8}$/.test(a.id)||ids.has(a.id))fail("联盟编号无效");
+    if(typeof a.name!=="string"||!a.name.trim()||a.name.length>20||names.has(a.name.trim().toLocaleLowerCase()))fail("联盟名称无效或重复");
+    ids.add(a.id);names.add(a.name.trim().toLocaleLowerCase());return{id:a.id,name:a.name.trim()};
+  });
+  if(!Array.isArray(raw.active)||raw.active.length<1||raw.active.length>64||new Set(raw.active).size!==raw.active.length||raw.active.some(id=>!ids.has(id)))fail("当前盟排无效");
+  if(!raw.records||typeof raw.records!=="object"||Array.isArray(raw.records))fail("期数记录缺失");
+  const arrays=(obj,allowNull)=>{
+    if(!obj||typeof obj!=="object")fail("建筑记录缺失");
+    const out={};for(const t of TYPES){
+      if(!Array.isArray(obj[t])||obj[t].length!==SIZE[t])fail("建筑数量不符合4座要塞、12座遗迹");
+      if(obj[t].some(x=>x!==""&&!(allowNull&&x===null)&&!ids.has(x)))fail("建筑归属含未知联盟");
+      out[t]=obj[t].slice();
+    }return out;
+  };
+  const records={};
+  for(const [k,r] of Object.entries(raw.records)){
+    if(!/^[1-8]$/.test(k)||!r||typeof r!=="object")fail("期数记录无效");
+    const rec={plan:arrays(r.plan,false),actual:arrays(r.actual,true),manual:!!r.manual,
+      settled:r.settled===true,origin:r.origin==="initial"?"initial":"plan"};
+    if(raw.battleSync!=="linked")for(const t of TYPES)rec.actual[t].forEach((id,i)=>{if(id)rec.plan[t][i]=id});
+    if(rec.settled)rec.actual=actualOf(rec);
+    records[k]=rec;
+  }
+  if(!records[String(raw.period)])fail("当前期记录缺失");
+  const maxId=Math.max(...catalog.map(a=>Number(a.id.slice(1))));
+  const nextId=Number.isInteger(raw.nextId)&&raw.nextId>maxId&&raw.nextId<1e9?raw.nextId:maxId+1;
+  const st={version:VERSION,format:FORMAT,battleSync:"linked",workflow:WORKFLOW,kingdom:raw.kingdom.trim(),
+    strategy:raw.strategy,period:raw.period,anchor:0,nextId,catalog,active:raw.active.slice(),records,
+    view:"schedule",initDraft:null,settleDraft:null};
+  const draft=d=>{
+    if(!d)return null;
+    if(!Number.isInteger(d.period)||d.period<1||d.period>8)fail("草稿期数无效");
+    return{period:d.period,actual:arrays(d.actual,false),dirty:d.dirty===true};
+  };
+  if(raw.workflow===WORKFLOW){
+    if(!Number.isInteger(raw.anchor)||raw.anchor<0||raw.anchor>8)fail("起始期记录无效");
+    st.anchor=raw.anchor;
+    if(st.anchor>0&&(!records[String(st.anchor)]?.settled||records[String(st.anchor)].origin!=="initial"))fail("缺少已确认的起始战果");
+    if(Object.keys(records).some(k=>Number(k)<Math.max(1,st.anchor)))fail("存档包含起点之前的期数");
+    st.view=["init","schedule","settle"].includes(raw.view)?raw.view:"schedule";
+    st.initDraft=draft(raw.initDraft);st.settleDraft=draft(raw.settleDraft);
+    if(st.view==="init"&&!st.initDraft)st.initDraft=makeInitDraft(st,st.period);
+    if(st.view==="settle")ensureSettleDraft(st);
+    return st;
+  }
+  // Legacy V1.0–1.2: earlier periods used "unmodified result = registration".
+  // Never generate missing phases. Preserve the current plan and use the nearest
+  // contiguous prior records; missing prior data becomes an explicit initialization.
+  const p=st.period,legacyCurrent=raw.records[String(p)];
+  let start=p;
+  while(start>1&&records[String(start-1)])start--;
+  if(p>1&&!records[String(p-1)]&&legacyCurrent.prior?.ready===true){
+    const prior={plan:arrays(legacyCurrent.prior.plan,false),actual:arrays(legacyCurrent.prior.actual,true)};
+    const result=actualOf(prior),r=freshRecord();
+    r.plan=copy(result);r.actual=copy(result);r.settled=true;r.origin="initial";r.manual=true;
+    records[String(p-1)]=r;start=p-1;
+  }
+  // Retain the active contiguous history. Old disconnected future/past drafts
+  // are not used as automatic inheritance.
+  st.records=Object.fromEntries(Object.entries(records).filter(([k])=>Number(k)>=start&&Number(k)<=p));
+  if(start===p&&p>1){
+    st.anchor=0;st.view="init";
+    st.initDraft={period:p,actual:actualOf(recAt(st)),dirty:false};
+    return st;
+  }
+  st.anchor=start===1?0:start;
+  for(let k=start;k<p;k++){
+    const r=recAt(st,k);
+    r.actual=actualOf(r);r.settled=true;
+    if(k===st.anchor)r.origin="initial";
+  }
+  const r=recAt(st);
+  if(legacyCurrent.directConfirmed===true&&p>1){
+    const result=actualOf(r);startAt(st,p,result);return st;
+  }
+  if(TYPES.some(t=>r.actual[t].some(v=>v!==null))){st.view="settle";ensureSettleDraft(st)}
+  return st;
+}
+const $=id=>document.getElementById(id);
+let state=createState(),history=[],storageAvailable=true,toastTimer;
+try{
+  const saved=localStorage.getItem(STORAGE);
+  if(saved)state=importCheck(JSON.parse(saved));
+}catch(e){storageAvailable=false}
+function saveLocal(){
+  try{localStorage.setItem(STORAGE,JSON.stringify(state));storageAvailable=true}
+  catch(e){storageAvailable=false}
+  $("localStatus").textContent=storageAvailable?"本机自动保存 · JSON 可跨设备恢复":"浏览器本地保存不可用，请下载 JSON";
+}
+function snapshot(){history.push(copy(state));if(history.length>40)history.shift()}
+function mutate(fn){snapshot();fn();render();saveLocal()}
+function toast(msg,error=false){
+  clearTimeout(toastTimer);$("toast").textContent=msg;$("toast").className="toast show"+(error?" error":"");
+  toastTimer=setTimeout(()=>$("toast").className="toast",2800);
+}
+function isOpenPlan(){
+  return state.view==="schedule"&&!recAt(state).settled&&baseline(state).ready;
+}
+function dirtyBattle(){return state.settleDraft?.period===state.period&&state.settleDraft.dirty||TYPES.some(t=>recAt(state).actual[t].some(v=>v!==null))}
+function confirmReallocation(){
+  const r=recAt(state);
+  return (!r.manual&&!dirtyBattle())||confirm("将按已确认的上期战果重新推荐，覆盖本期手动安排及未确认战果草稿。可撤销，是否继续？");
+}
+function chooseReallocation(fn){
+  const can=isOpenPlan();
+  if(can&&!confirmReallocation())return false;
+  mutate(()=>{fn();if(can)allocate(state)});return true;
+}
+function planOpts(value){
+  const ids=state.active.slice();
+  if(value&&!ids.includes(value))ids.push(value);
+  return `<option value=""${value===""?" selected":""}>不报名</option>`+
+    ids.map(id=>`<option value="${esc(id)}"${value===id?" selected":""}>${esc(nameOf(state,id))}${!state.active.includes(id)?"（历史）":""}</option>`).join("");
+}
+function actualOpts(value){
+  return `<option value=""${!value?" selected":""}>未占领</option>`+
+    state.catalog.map(a=>`<option value="${esc(a.id)}"${value===a.id?" selected":""}>${esc(a.name)}${!state.active.includes(a.id)?"（历史）":""}</option>`).join("");
+}
+function castleMark(kind="fort"){
+  return kind==="fort"
+    ?'<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 33V14h4V8h5v6h8V8h5v6h4v19H7Z" fill="#c6a15b" stroke="#77572d" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 33V24a4 4 0 0 1 8 0v9" fill="#526953"/><path d="M12 19h3m10 0h3M7 33h26M20 14V3l9 3-9 3" stroke="#77572d" stroke-width="1.8" stroke-linecap="round"/><path d="M20 3l9 3-9 3Z" fill="#8b4540"/></svg>'
+    :'<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 14 20 5l16 9v4H4v-4Z" fill="#ceb785" stroke="#8b7044" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 20h6v13H8zm18 0h6v13h-6zM17 20h6v7l-6 3z" fill="#e6d3a7" stroke="#8b7044" stroke-width="1.3"/><path d="M5 34h30v3H5z" fill="#b9a174" stroke="#8b7044" stroke-width="1.4"/><path d="m17 30 7-3m-4-15h.1" stroke="#8b7044" stroke-width="2.2" stroke-linecap="round"/></svg>';
+}
+function renderRoster(){
+  $("rosterTags").innerHTML=state.active.map((id,i)=>`<span class="tag${i===0?" first":""}"><b>${i+1}</b> ${esc(nameOf(state,id))}</span>`).join("");
+  $("rosterRows").innerHTML=state.active.map((id,i)=>`<article class="ally-row ${i===0?"first-rank":""}">
+    <div class="rank-emblem"><span>${i+1}</span><small>盟</small></div>
+    <div class="ally-fields"><label for="ally-${id}">联盟名称</label><input id="ally-${id}" aria-label="第${i+1}盟名称" data-role="rename" data-id="${id}" maxlength="20" value="${esc(nameOf(state,id))}"></div>
+    <div class="ally-controls"><button data-action="up" data-id="${id}" aria-label="上移${esc(nameOf(state,id))}" ${i===0?"disabled":""}>↑ 上移</button><button data-action="down" data-id="${id}" aria-label="下移${esc(nameOf(state,id))}" ${i===state.active.length-1?"disabled":""}>↓ 下移</button><button class="remove-ally" data-action="delete" data-id="${id}" aria-label="移除${esc(nameOf(state,id))}" ${state.active.length===1?"disabled":""}>移除</button></div>
+    </article>`).join("");
+}
+
+function rankLabel(id){const i=state.active.indexOf(id);return i>=0?`${i+1}盟 · ${nameOf(state,id)}`:`${nameOf(state,id)}（已移除）`}
+function buildBattleTables(kind,values){
+  const role=kind==="init"?"initActual":"settleActual";
+  return TYPES.map(t=>{
+    const rows=values[t].map((v,i)=>`<tr><td>${i+1}号</td><td><select data-role="${role}" data-type="${t}" data-index="${i}" aria-label="${i+1}号${LABEL[t]}实际占领">${actualOpts(v)}</select></td></tr>`).join("");
+    return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}战果</span></h2><small class="quantity">${SIZE[t]} 座</small></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th><th>实际占领联盟</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }).join("");
+}
+function resultSummary(v){return `已录入：${v.fort.filter(Boolean).length}座要塞 · ${v.ruin.filter(Boolean).length}座遗迹`}
+function renderInit(){
+  if(!state.initDraft)state.initDraft=makeInitDraft(state,state.period);
+  const d=state.initDraft;
+  $("initPeriod").value=String(d.period);
+  $("initTables").innerHTML=buildBattleTables("init",d.actual);
+  $("initSummary").textContent=resultSummary(d.actual);
+  $("confirmInit").textContent=d.period===8?"确认第8期战果 · 活动结束":"确认战果并进入第"+(d.period+1)+"期 →";
+}
+function renderSettle(){
+  ensureSettleDraft(state);
+  const r=recAt(state),d=state.settleDraft;
+  $("settlePeriod").innerHTML=Object.keys(state.records).map(Number).sort((a,b)=>a-b).map(p=>`<option value="${p}"${p===state.period?" selected":""}>第${p}期${recAt(state,p).settled?"（已结算）":""}</option>`).join("");
+  $("settleTitle").textContent=`第${state.period}期 ${r.settled?"战果记录":"本期结算"}`;
+  $("settleCopy").textContent=r.settled?"已确认的实际战果。如需修正，修改后重新确认即可。":"默认按本期报名占领，只修改实际战果不同的建筑。";
+  $("settleNotice").innerHTML=state.period===8&&r.settled?'<div class="notice ok">✓ 第8期战果已确认 · 本轮活动结束</div>':"";
+  $("settleTables").innerHTML=buildBattleTables("settle",d.actual);
+  $("settleSummary").textContent=resultSummary(d.actual);
+  $("confirmSettle").textContent=state.period===8?"确认第8期战果":`确认结算并进入第${state.period+1}期 →`;
+  $("confirmSettle").disabled=r.settled&&!d.dirty&&state.period===8;
+}
+function renderTables(){
+  const p=state.period,r=recAt(state),prev=baseline(state);
+  if(!prev.ready){
+    $("tables").innerHTML=TYPES.map(t=>{
+      const source=r.settled?actualOf(r)[t]:r.plan[t];
+      return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}${r.settled?"战果":"已有报名"}</span></h2></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th><th>${r.settled?"实际占领":"当前归属"}</th></tr></thead><tbody>${source.map((id,i)=>`<tr><td>${i+1}号</td><td class="locked-plan">${esc(id?nameOf(state,id):"—")}</td></tr>`).join("")}</tbody></table></div></section>`;
+    }).join("");return;
+  }
+  $("tables").innerHTML=TYPES.map(t=>{
+    let rows="";
+    for(let i=0;i<SIZE[t];i++){
+      const v=r.plan[t][i],old=prev.actual[t][i];
+      let status="不报名",cls="none";
+      if(v===old&&v){status="自动保留";cls="keep"}
+      else if(v!==old&&old&&v){status="联盟交接";cls="transfer"}
+      else if(v!==old&&old&&!v){status="取消报名";cls="cancel"}
+      else if(v!==old&&v){status="新增报名";cls="add"}
+      const currentClass=v!==old?(v?"new-cell":"removed-cell"):"";
+      const oldClass=old&&old!==v?"old-loss":"";
+      const previous=p===1?"":`<td class="previous ${oldClass}">${esc(old?nameOf(state,old):"—")}</td>`;
+      const plan=r.settled?`<span class="locked-plan">${esc(v?nameOf(state,v):"—")}</span>`:`<select data-role="plan" data-type="${t}" data-index="${i}" aria-label="本期${i+1}号${LABEL[t]}报名">${planOpts(v)}</select>`;
+      rows+=`<tr><td>${i+1}号</td>${previous}<td class="${currentClass}">${plan}</td><td><span class="change ${cls}">${status}</span></td></tr>`;
+    }
+    return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}报名</span></h2><small class="quantity">${SIZE[t]} 座</small></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th>${p===1?"":`<th>第${p-1}期占领</th>`}<th>本期报名</th><th>报名操作</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }).join("");
+}
+function renderInstructions(){
+  const prev=baseline(state),r=recAt(state),panel=$("instructionGrid").closest(".instructions");
+  panel.classList.toggle("hidden",!prev.ready);
+  if(!prev.ready){$("instructionGrid").innerHTML="";return}
+  const ids=instructionIds(state);
+  $("instructionSubtitle").textContent=state.period===1?"第1期 · 首次报名":`依据第${prev.period}期已确认战果 · 第${state.period}期报名`;
+  const selected=$("exportAlliance").value;
+  $("exportAlliance").innerHTML=ids.map(id=>`<option value="${esc(id)}">${esc(rankLabel(id))}</option>`).join("");
+  if(ids.includes(selected))$("exportAlliance").value=selected;
+  $("instructionGrid").innerHTML=ids.map(id=>{
+    const d=instructionFor(state,id),rank=state.active.indexOf(id),hasAction=TYPES.some(t=>d[t].cancel.length||d[t].add.length);
+    const rows=TYPES.map(t=>`<tr><td>${LABEL[t]}</td>${["cancel","add","keep"].map(k=>`<td class="${d[t][k].length?k:"empty"}">${esc(listText(d[t][k]))}</td>`).join("")}</tr>`).join("");
+    return `<article class="ally-card"><div class="ally-card-title ${rank===0?"first":rank<0?"retired":""}"><span>${esc(rankLabel(id))}</span><span class="suffix">${r.settled?"历史指令":hasAction?"需操作":"无需手动操作"}</span></div><table class="actions"><thead><tr><th>类型</th><th class="cancel-head">取消报名</th><th class="add-head">新增报名</th><th>自动保留</th></tr></thead><tbody>${rows}</tbody></table></article>`;
+  }).join("");
+}
+function renderSchedule(){
+  const p=state.period,r=recAt(state),prev=baseline(state);
+  $("period").innerHTML=Array.from({length:8},(_,i)=>{
+    const n=i+1,saved=recAt(state,n),suffix=saved?.settled?" · 已结算":saved?"":baseline(state,n).ready?"":" · 需初始化";
+    return `<option value="${n}"${n===p?" selected":""}>第${n}期${suffix}</option>`;
+  }).join("");
+  $("strategy").value=state.strategy;
+  $("basisLabel").textContent=r.origin==="initial"?`第${p}期 · 起始战果`:prev.ready?(p===1?"首次报名 · 无继承":`推荐依据：第${prev.period}期实际战果`):"缺少已确认战果";
+  let issues=validation(state);
+  if(r.settled)$("notice").innerHTML=`<div class="notice ok">✓ 第${p}期已结算<span class="spacer"></span><button id="viewBattle">查看实际战果</button></div>`;
+  else if(!prev.ready)$("notice").innerHTML=`<div class="notice warning">需要确认第${p-1}期战果，才能推荐第${p}期报名。<span class="spacer"></span><button id="missingBasis">录入起始战果</button></div>`;
+  else if(issues.length)$("notice").innerHTML=`<div class="notice error">报名需调整：${issues.map(esc).join("；")}</div>`;
+  else $("notice").innerHTML=`<div class="notice ok">✓ 本期报名符合规则</div>`;
+  $("autoBtn").disabled=r.settled||!prev.ready;
+  $("nextBtn").textContent=r.settled?"查看战果 →":"本期结算 →";
+  $("nextBtn").disabled=false;
+  renderTables();renderInstructions();
+  $("exportAll").disabled=!!issues.length||r.settled;
+  $("exportOne").disabled=!!issues.length||r.settled;
+  $("exportAlliance").disabled=!!issues.length||r.settled;
+}
+function render(){
+  const r=recAt(state);
+  $("brand").textContent=state.kingdom;
+  const shown=state.view==="init"?(state.initDraft?.period||state.period):state.period;
+  $("periodChip").textContent=`第 ${shown} / 8 期`;
+  $("toolbarStage").textContent=state.anchor?`起始战果：第${state.anchor}期${r.settled&&state.period===8?" · 已结束":""}`:"";
+  $("kingdom").value=state.kingdom;$("undoBtn").disabled=history.length===0;
+  document.querySelectorAll(".module-tab").forEach(el=>{
+    const active=el.dataset.view===state.view;el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active));
+  });
+  for(const [v,id] of [["init","initModule"],["schedule","scheduleModule"],["settle","settleModule"]])$(id).classList.toggle("hidden",state.view!==v);
+  renderRoster();
+  if(state.view==="init")renderInit();
+  else if(state.view==="settle")renderSettle();
+  else renderSchedule();
+}
+function setView(view){
+  state.view=view;
+  if(view==="init"&&!state.initDraft)state.initDraft=makeInitDraft(state,state.period);
+  if(view==="settle")ensureSettleDraft(state);
+}
+document.querySelectorAll(".module-tab").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.view;if(v===state.view)return;
+  mutate(()=>setView(v));
+}));
+$("initPeriod").innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}">第${i+1}期</option>`).join("");
+$("kingdom").addEventListener("change",e=>{
+  const v=e.target.value.trim();if(!v){e.target.value=state.kingdom;return}
+  if(v!==state.kingdom)mutate(()=>state.kingdom=v);
+});
+$("initPeriod").addEventListener("change",e=>{
+  const p=Number(e.target.value);
+  if(state.initDraft.dirty&&!confirm("切换初始化期数将清除当前未确认的战果草稿，继续？")){e.target.value=String(state.initDraft.period);return;}
+  mutate(()=>state.initDraft=makeInitDraft(state,p));
+});
+function editBattle(e,kind){
+  const t=e.target.dataset.type,i=Number(e.target.dataset.index),v=e.target.value;
+  if(e.target.dataset.role!==(kind==="init"?"initActual":"settleActual")||!TYPES.includes(t)||!Number.isInteger(i)||i<0||i>=SIZE[t])return;
+  mutate(()=>{
+    const d=kind==="init"?state.initDraft:state.settleDraft;
+    d.actual[t][i]=v;d.dirty=true;
+  });
+}
+$("initTables").addEventListener("change",e=>editBattle(e,"init"));
+$("settleTables").addEventListener("change",e=>editBattle(e,"settle"));
+$("confirmInit").addEventListener("click",()=>{
+  const d=state.initDraft,p=d.period,result=copy(d.actual);
+  if(!confirm(`以第${p}期实际战果建立新起点？确认后旧期数记录及报名计划将被重置${p<8?"，并自动推荐第"+(p+1)+"期报名":""}。可撤销。`))return;
+  mutate(()=>startAt(state,p,result));
+  toast(p<8?`已从第${p}期战果生成第${p+1}期报名`:"第8期战果已确认");
+});
+$("settlePeriod").addEventListener("change",e=>{
+  const p=Number(e.target.value);
+  if(state.settleDraft?.dirty&&!confirm("当前结算草稿尚未确认，切换期数将丢弃草稿，继续？")){e.target.value=String(state.period);return;}
+  mutate(()=>{state.period=p;state.settleDraft=makeSettleDraft(state)});
+});
+$("confirmSettle").addEventListener("click",()=>{
+  const p=state.period,r=recAt(state),result=copy(state.settleDraft.actual);
+  const newer=Object.keys(state.records).some(k=>Number(k)>p);
+  const unchanged=r.settled&&JSON.stringify(actualOf(r))===JSON.stringify(result);
+  if(unchanged&&p<8&&recAt(state,p+1)){
+    mutate(()=>{state.period=p+1;state.view="schedule";state.settleDraft=null});return;
+  }
+  const msg=`确认第${p}期实际占领结果？${newer?"之后的期数记录和报名方案将清除并按本期战果重新推荐。":p<8?"将按本期战果生成下一期报名。":"本轮活动结束。"}${!baseline(state).ready&&r.origin!=="initial"?"本期将作为新起点。":""}`;
+  if(!confirm(msg))return;
+  mutate(()=>commitSettlement(state,result));
+  toast(p<8?`第${p}期已结算，进入第${p+1}期`:"第8期已结算");
+});
+$("period").addEventListener("change",e=>{
+  const p=Number(e.target.value);
+  if(p===state.period)return;
+  if(recAt(state,p)){
+    mutate(()=>{state.period=p;state.view="schedule"});return;
+  }
+  if(baseline(state,p).ready){mutate(()=>openPlan(state,p));return}
+  // No automatic simulation for missing rounds. Direct user to explicit initialization.
+  if(p===1){
+    if(!confirm("从第1期重新开始报名？将清除现有期数记录，可撤销。")){e.target.value=String(state.period);return}
+    mutate(()=>{state.anchor=0;state.records={"1":freshRecord()};state.period=1;state.view="schedule";state.initDraft=null;state.settleDraft=null;allocate(state)});return;
+  }
+  mutate(()=>{state.view="init";state.initDraft=makeInitDraft(state,p-1)});
+  toast(`先录入第${p-1}期战果`);
+});
+$("strategy").addEventListener("change",e=>{
+  const v=e.target.value;
+  if(v===state.strategy)return;
+  if(!chooseReallocation(()=>state.strategy=v))e.target.value=state.strategy;
+});
+$("autoBtn").addEventListener("click",()=>{
+  if(!isOpenPlan())return;
+  if(chooseReallocation(()=>{}))toast(state.period===1?"已推荐第1期报名":`已按第${state.period-1}期战果重新推荐`);
+});
+$("nextBtn").addEventListener("click",()=>{
+  mutate(()=>setView("settle"));
+});
+$("notice").addEventListener("click",e=>{
+  if(e.target.id==="viewBattle")mutate(()=>setView("settle"));
+  if(e.target.id==="missingBasis")mutate(()=>{state.view="init";state.initDraft=makeInitDraft(state,Math.max(1,state.period-1))});
+});
+$("undoBtn").addEventListener("click",()=>{
+  if(!history.length)return;state=history.pop();render();saveLocal();toast("已撤销上一步");
+});
+function addAlliance(){
+  const v=$("newAlliance").value.trim();
+  if(!v){toast("请输入联盟名称",true);return}
+  if(v.length>20){toast("联盟名称最多20个字符",true);return}
+  if(state.active.length>=64){toast("最多支持64个当前联盟",true);return}
+  const found=state.catalog.find(a=>a.name.toLocaleLowerCase()===v.toLocaleLowerCase());
+  if(found&&state.active.includes(found.id)){toast("该联盟已存在",true);return}
+  if(!found&&(state.catalog.length>=500||state.nextId>=1e9)){toast("历史联盟数量已达上限",true);return}
+  if(chooseReallocation(()=>{
+    if(found)state.active.push(found.id);
+    else{const a={id:"a"+state.nextId++,name:v};state.catalog.push(a);state.active.push(a.id)}
+  })){$("newAlliance").value="";toast("联盟已添加")}
+}
+$("addBtn").addEventListener("click",addAlliance);
+$("newAlliance").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addAlliance()}});
+$("rosterRows").addEventListener("change",e=>{
+  if(e.target.dataset.role!=="rename")return;
+  const id=e.target.dataset.id,v=e.target.value.trim(),a=state.catalog.find(x=>x.id===id);
+  if(!a)return;
+  if(!v||v.length>20||state.catalog.some(x=>x.id!==id&&x.name.toLocaleLowerCase()===v.toLocaleLowerCase())){
+    toast("联盟名称不能为空或重复",true);e.target.value=a.name;return
+  }
+  if(v!==a.name)mutate(()=>a.name=v);
+});
+$("rosterRows").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  const id=b.dataset.id,i=state.active.indexOf(id),action=b.dataset.action;
+  if(i<0)return;
+  if(action==="delete"){
+    if(state.active.length<=1)return;
+    if(!confirm(`移除 ${nameOf(state,id)}？历史战果与取消报名指令仍会保留。`))return;
+    chooseReallocation(()=>{state.active=state.active.filter(x=>x!==id)});
+  }else{
+    const j=i+(action==="up"?-1:1);
+    if(j<0||j>=state.active.length)return;
+    chooseReallocation(()=>{[state.active[i],state.active[j]]=[state.active[j],state.active[i]]});
+  }
+});
+$("tables").addEventListener("change",e=>{
+  const t=e.target.dataset.type,i=Number(e.target.dataset.index),v=e.target.value,r=recAt(state);
+  if(e.target.dataset.role!=="plan"||!isOpenPlan()||!TYPES.includes(t)||!Number.isInteger(i)||i<0||i>=SIZE[t])return;
+  if(dirtyBattle()&&!confirm("修改报名将清除本期未确认的战果草稿，继续？")){e.target.value=r.plan[t][i];return}
+  mutate(()=>{r.plan[t][i]=v;r.manual=true;r.actual=blank(null);if(state.settleDraft?.period===state.period)state.settleDraft=null});
+});
+function filename(s){return s.replace(/[\\/:*?"<>|\u0000-\u001F]/g,"_").slice(0,80)}
+function download(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+$("saveBtn").addEventListener("click",()=>{
+  download(new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"}),`${filename(state.kingdom)}_第${state.period}期_报名存档.json`);
+  toast("JSON 存档已生成");
+});
+$("importBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    if(f.size>2*1024*1024)throw Error("存档文件过大");
+    const raw=JSON.parse(await f.text()),imported=importCheck(raw);
+    if(!confirm(`导入「${imported.kingdom}」第${imported.period}期存档？将替换当前页面数据，可撤销。`))return;
+    mutate(()=>state=imported);
+    toast(raw.workflow===WORKFLOW?`已恢复第${state.period}期`:"旧版存档已升级，请核对战果");
+  }catch(err){toast("导入失败："+err.message,true)}
+});
+const FONT='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif';
+const C={ink:"#203447",muted:"#667587",line:"#dbe3e9",navy:"#203c52",teal:"#176b62",green:"#146344",greenbg:"#e4f4e9",red:"#a12d34",redbg:"#fce8e8",bg:"#f3f6f8",white:"#ffffff"};
+function font(ctx,size,bold=false){ctx.font=`${bold?700:500} ${size}px ${FONT}`;ctx.textBaseline="middle"}
+function wrap(ctx,text,max){
+  const lines=[];let line="";
+  for(const ch of Array.from(text)){
+    if(line&&ctx.measureText(line+ch).width>max){lines.push(line);line=ch}else line+=ch;
+  }
+  if(line||!lines.length)lines.push(line);return lines;
+}
+function drawExport(ids){
+  const direct=isDirect(state),keys=direct?["plan"]:["cancel","add","keep"];
+  const W=960,pad=32,cardW=W-2*pad,typeW=118,colW=(cardW-typeW)/keys.length;
+  const P={paper:"#fffaf0",parchment:"#eee7d4",deep:"#2b5043",forest:"#4d7654",gold:"#c4a064",paleGold:"#f4e4b8",line:"#d9c8a3",ink:"#3b4a37",muted:"#8b7b5b",red:"#9b463b",redbg:"#f8e4d9",green:"#376a43",greenbg:"#e2eed2"};
+  const m=document.createElement("canvas").getContext("2d");
+  font(m,34,true);
+  const titleLines=wrap(m,state.kingdom,W-2*pad-126);
+  const top=38+titleLines.length*45+100;
+  const tileW=48,tileH=34,tileGap=6;
+  const perLine=Math.max(1,Math.floor((colW-26+tileGap)/(tileW+tileGap)));
+  const cards=ids.map(id=>{
+    const d=direct?currentLists(state,id):instructionFor(state,id),rank=state.active.indexOf(id);
+    font(m,25,true);
+    const nameLines=wrap(m,nameOf(state,id),cardW-164);
+    const nameH=Math.max(65,nameLines.length*33+22);
+    const rows=TYPES.map(t=>{
+      const values=keys.map(k=>({k,numbers:d[t][k]}));
+      const h=Math.max(66,...values.map(v=>Math.ceil(v.numbers.length/perLine)*(tileH+tileGap)+21));
+      return{t,values,h};
+    });
+    return{id,rank,nameLines,nameH,rows,height:nameH+38+rows.reduce((n,r)=>n+r.h,0)};
+  });
+  const H=top+cards.reduce((n,c)=>n+c.height+14,0)+42;
+  const scale=Math.min(2,Math.sqrt(24e6/(W*H)),15000/H,15000/W);
+  const canvas=document.createElement("canvas");canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+  const ctx=canvas.getContext("2d");if(!ctx)throw Error("浏览器无法创建图片");
+  ctx.scale(scale,scale);
+  function rect(x,y,w,h,fill,stroke,r=7){
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+  }
+  function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+  function txt(s,x,y,size,color,bold=false,align="left"){font(ctx,size,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y);}
+  function shield(x,y,w,h,fill,stroke){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+h*.62);ctx.quadraticCurveTo(x+w*.86,y+h*.85,x+w*.5,y+h);ctx.quadraticCurveTo(x+w*.14,y+h*.85,x,y+h*.62);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+  }
+  function icon(kind,x,y,size,fill,stroke){
+    ctx.save();ctx.translate(x,y);ctx.scale(size/40,size/40);
+    ctx.lineWidth=1.5;ctx.strokeStyle=stroke;ctx.fillStyle=fill;ctx.lineJoin="round";
+    if(kind==="fort"){
+      ctx.beginPath();[[7,33],[7,14],[11,14],[11,8],[16,8],[16,14],[24,14],[24,8],[29,8],[29,14],[33,14],[33,33]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle=stroke;ctx.beginPath();ctx.moveTo(16,33);ctx.lineTo(16,24);ctx.quadraticCurveTo(20,17,24,24);ctx.lineTo(24,33);ctx.closePath();ctx.fill();
+      ctx.fillRect(11,19,4,2);ctx.fillRect(25,19,4,2);
+    }else{
+      ctx.beginPath();ctx.moveTo(4,15);ctx.lineTo(20,5);ctx.lineTo(36,15);ctx.lineTo(36,18);ctx.lineTo(4,18);ctx.closePath();ctx.fill();ctx.stroke();
+      [[8,20,6,13],[26,20,6,13],[5,34,30,3]].forEach(r=>{ctx.fillRect(...r);ctx.strokeRect(...r)});
+      ctx.beginPath();ctx.moveTo(17,20);ctx.lineTo(23,20);ctx.lineTo(23,27);ctx.lineTo(17,30);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Warm paper and hand-ruled perimeter.
+  ctx.fillStyle=P.parchment;ctx.fillRect(0,0,W,H);
+  const paperGradient=ctx.createLinearGradient(0,0,W,H);
+  paperGradient.addColorStop(0,"#fff6df");paperGradient.addColorStop(.55,"#f4ebd5");paperGradient.addColorStop(1,"#ebe0c3");
+  ctx.fillStyle=paperGradient;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#b99b653f";ctx.lineWidth=1;ctx.strokeRect(12,12,W-24,H-24);
+  // Enamel-green banner, brass edging, original castle crest.
+  let mh=top-17;
+  const grad=ctx.createLinearGradient(pad,0,W-pad,0);grad.addColorStop(0,"#284c40");grad.addColorStop(.55,"#3b624a");grad.addColorStop(1,"#284c40");
+  rect(pad,23,cardW,mh-23,grad,P.gold,11);
+  ctx.save();ctx.globalAlpha=.13;ctx.fillStyle="#d9d2a1";
+  const base=mh-4;
+  for(let j=0;j<5;j++){let x=W-260+j*45,h=[53,80,42,111,62][j];ctx.fillRect(x,base-h,38,h);for(let k=0;k<3;k++)ctx.fillRect(x+k*14,base-h-9,9,10);}
+  ctx.restore();
+  shield(pad+18,40,76,88,"#bfa264","#e8c986");
+  shield(pad+24,46,64,73,"#31574a","#e6cb8c");
+  icon("fort",pad+35,57,42,"#e8cd88","#24453c");
+  const titleX=pad+112;
+  txt("王国事务所  /  联盟调度",titleX,47,15,"#e5c985",true);
+  titleLines.forEach((l,i)=>txt(l,titleX,80+i*45,34,"#fff4d7",true));
+  const lineY=80+(titleLines.length-1)*45;
+  txt(`第${state.period}期 · 要塞遗迹报名${direct?"清单":"指令"}`,titleX,lineY+42,22,"#fff6e2",true);
+  txt(direct?"上期未知 · 本期报名归属":state.period===1?"首次报名":`第${state.period-1}期 → 第${state.period}期`,titleX,lineY+69,15,"#d9dfbb");
+  let y=top;
+  for(const card of cards){
+    const x=pad;
+    // Alliance pennant with ranked crest.
+    rect(x,y+3,cardW,card.height,"#c3b18a33",null,9);
+    rect(x,y,cardW,card.height,P.paper,P.line,9);
+    const first=card.rank===0,banner=first?"#426d4b":card.rank<0?"#817662":"#526c56";
+    rect(x+1,y+1,cardW-2,card.nameH-1,banner,null,8);
+    ctx.fillStyle=banner;ctx.fillRect(x+1,y+card.nameH-12,cardW-2,12);
+    line(x,y+card.nameH,x+cardW,y+card.nameH,P.gold,3);
+    shield(x+16,y+10,35,42,first?"#e4c36f":"#bba16d","#f4ddb0");
+    txt(card.rank<0?"—":String(card.rank+1),x+33.5,y+27,21,"#41533c",true,"center");
+    card.nameLines.forEach((l,i)=>txt(l,x+65,y+card.nameH/2+(i-(card.nameLines.length-1)/2)*33,25,"#fff7dd",true));
+    txt(card.rank===0?"一盟":card.rank<0?"历史联盟":`${card.rank+1}盟`,x+cardW-18,y+card.nameH/2,15,"#f1deae",true,"right");
+    let ry=y+card.nameH;
+    ctx.fillStyle="#f0e5ca";ctx.fillRect(x+1,ry+2,cardW-2,36);
+    const labels=direct?["本期报名"]:["取消报名","新增报名","自动保留"];
+    const centers=keys.map((_,i)=>x+typeW+(i+.5)*colW);
+    txt("建筑",x+typeW/2,ry+20,16,P.muted,true,"center");
+    labels.forEach((l,i)=>txt(l,centers[i],ry+20,17,!direct&&i===0?P.red:!direct&&i===1?P.green:P.ink,true,"center"));
+    ry+=38;
+    for(const row of card.rows){
+      ctx.fillStyle="#f6eedb";ctx.fillRect(x+1,ry,typeW-1,row.h);
+      icon(row.t,x+12,ry+row.h/2-16,32,"#c6a76e","#8c7047");
+      txt(LABEL[row.t],x+53,ry+row.h/2,19,P.ink,true);
+      row.values.forEach((v,i)=>{
+        const xx=x+typeW+i*colW,kind=v.k;
+        const active=v.numbers.length>0,red=kind==="cancel",green=kind==="add";
+        const colBg=active&&red?"#fcf1e9":active&&green?"#eff5e4":P.paper;
+        ctx.fillStyle=colBg;ctx.fillRect(xx,ry,colW,row.h);
+        const tileBg=red?P.redbg:green?P.greenbg:"#eee6cf",tileColor=red?P.red:green?P.green:P.ink,tileStroke=red?"#deb4a3":green?"#b7cda3":"#d4c5a3";
+        if(!active)txt("—",xx+colW/2,ry+row.h/2,23,"#b7a887",false,"center");
+        else{
+          const rows=Math.ceil(v.numbers.length/perLine),startY=ry+(row.h-(rows*tileH+(rows-1)*tileGap))/2;
+          for(let r=0;r<rows;r++){
+            const ns=v.numbers.slice(r*perLine,(r+1)*perLine);
+            const startX=xx+(colW-(ns.length*tileW+(ns.length-1)*tileGap))/2;
+            ns.forEach((n,j)=>{
+              const tx=startX+j*(tileW+tileGap),ty=startY+r*(tileH+tileGap);
+              rect(tx,ty,tileW,tileH,tileBg,tileStroke,5);
+              txt(n+"号",tx+tileW/2,ty+tileH/2,18,tileColor,true,"center");
+            });
+          }
+        }
+        line(xx,ry,xx,ry+row.h,"#e6d9ba");
+      });
+      line(x+1,ry+row.h,x+cardW-1,ry+row.h,"#e6d9ba");
+      ry+=row.h;
+    }
+    y+=card.height+14;
+  }
+  const foot=direct?"上期未录入，暂不区分取消、新增与自动保留。":"执行顺序：先取消 → 再新增；自动保留无需操作。";
+  txt(foot,pad+2,H-26,16,P.muted,true);
+  return canvas;
+}
+
+function exportImage(one){
+  if(!isOpenPlan()||validation(state).length){toast("请先确认上期战果并修正报名",true);return}
+  const ids=one?[$("exportAlliance").value]:instructionIds(state);
+  if(!ids.length||!ids[0]){toast("请选择联盟",true);return}
+  try{
+    const canvas=drawExport(ids);
+    const exportName=`${filename(state.kingdom)}_第${state.period}期_${one?filename(nameOf(state,ids[0])):"全区"}_报名指令.png`;
+    canvas.toBlob(blob=>{
+      if(!blob){toast("图片生成失败，请尝试单盟导出",true);return}
+      download(blob,exportName);toast("报名指令图片已生成");
+    },"image/png");
+  }catch(e){toast("图片生成失败："+e.message,true)}
+}
+$("exportAll").addEventListener("click",()=>exportImage(false));
+$("exportOne").addEventListener("click",()=>exportImage(true));
+render();saveLocal();
+
+</script>
+</body>
+</html>
