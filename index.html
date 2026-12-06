@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>185区奔奔王国 · 王国调度</title>
+<title>185专属遗迹要塞分配</title>
 <style>
 :root{--ink:#203447;--muted:#667587;--line:#dbe3e9;--paper:#fff;--bg:#f3f6f8;--navy:#203c52;--teal:#176b62;--green:#146344;--greenbg:#e4f4e9;--red:#a12d34;--redbg:#fce8e8;--amber:#80590c;--amberbg:#fff1d4;--blue:#eaf1f8;--radius:12px}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:8px;white-space:nowrap;font-weight:600}button:hover:not(:disabled){background:#f0f5f8;border-color:#a9bdc7}button:disabled{cursor:not-allowed;opacity:.4}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:not(:disabled){background:#12594f}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #75b8b0;outline-offset:2px}input,select{border:1px solid #cbd8e0;border-radius:7px;background:#fff;padding:7px 9px;min-height:36px;max-width:100%}select{cursor:pointer}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.02em;font-weight:720}h2{font-size:17px;font-weight:700}h3{font-size:15px}small,.muted{color:var(--muted);font-size:12px}.page{max-width:1380px;margin:auto;padding:0 24px 34px}.mast{background:var(--navy);color:#fff;padding:22px 0 24px;border-bottom:4px solid #60a99b}.mast .page{padding-bottom:0}.mast-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.17em;color:#b8d9d6;margin-bottom:4px}.mast .sub{color:#cad8e0;font-size:13px;margin-top:3px}.mast .period-chip{border:1px solid #ffffff50;border-radius:8px;padding:7px 12px;color:#fff;font-weight:650}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0}.toolbar .spacer{flex:1}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}.panel-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}.panel-body{padding:14px 16px}.fields{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;min-width:125px}.field label{font-size:12px;font-weight:650;color:var(--muted)}.field.grow{flex:1;min-width:170px}.field select,.field input{width:100%}.control-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.control-row .spacer{flex:1}.roster{border-top:1px solid var(--line);padding:12px 16px}details summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:9px}details summary::-webkit-details-marker{display:none}details summary::after{content:"▾";margin-left:auto;color:var(--muted)}details[open] summary::after{content:"▴"}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid var(--line);background:#f7f9fb;border-radius:5px;padding:1px 7px;font-weight:600}.tag.first{color:var(--teal);border-color:#a4d5cc;background:#eaf6f3}.roster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px;margin:12px 0}.ally-row{display:grid;grid-template-columns:36px minmax(55px,1fr) 34px 34px 34px;align-items:center;gap:4px}.ally-row button{padding:6px;font-size:14px}.ally-row input{min-width:0;width:100%}.add-row{display:flex;gap:7px;max-width:360px}.add-row input{flex:1;min-width:0}.tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:14px;align-items:start}.tables .panel{min-width:0}.tablewrap{overflow-x:auto}.allocation{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto}.allocation th,.allocation td{padding:8px 9px;text-align:left;border-bottom:1px solid #e9eef2;white-space:nowrap;vertical-align:middle}.allocation th{font-size:11px;font-weight:650;color:var(--muted);background:#f7f9fb;letter-spacing:.01em}.allocation tbody tr:last-child td{border-bottom:0}.allocation td:first-child{font-weight:650}.allocation td select{width:100%;min-width:80px;font-size:13px;padding:5px 6px;min-height:32px}.allocation .previous{color:var(--muted)}.allocation .old-loss{color:var(--red);background:var(--redbg);font-weight:650}.allocation .new-cell{background:var(--greenbg);color:var(--green);font-weight:650}.allocation .removed-cell{background:var(--redbg);color:var(--red);font-weight:650}.allocation .new-cell select{background:var(--greenbg);color:var(--green);border-color:#a9d3b5}.allocation .removed-cell select{background:var(--redbg);color:var(--red);border-color:#e1b4b6}.allocation .actual-col{background:#f0f5fa}.allocation .actual-diff{color:var(--amber);font-weight:650}.change{font-size:11px;font-weight:650;display:inline-block;border-radius:5px;padding:3px 6px}.change.keep,.change.none{color:var(--muted);background:#f1f4f7}.change.add{color:var(--green);background:var(--greenbg)}.change.cancel{color:var(--red);background:var(--redbg)}.change.transfer{color:var(--amber);background:var(--amberbg)}.notice{padding:10px 14px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}.notice.warning{color:var(--amber);background:var(--amberbg);border:1px solid #e9d39f}.notice.error{color:var(--red);background:var(--redbg);border:1px solid #edc2c2}.notice.ok{color:var(--teal);background:#eaf6f3;border:1px solid #c2e1da}.notice .spacer{flex:1}.instructions .panel-head{align-items:center}.instruction-head{display:flex;flex-direction:column;gap:2px}.instructions .panel-body{padding:14px}.instruction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ally-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}.ally-card-title{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--navy);color:#fff;font-size:14px;font-weight:650}.ally-card-title .suffix{font-size:11px;font-weight:500;color:#c9d8e1}.ally-card-title.first{background:var(--teal)}.ally-card-title.retired{background:#6b7782}.actions{width:100%;border-collapse:collapse;table-layout:fixed}.actions th,.actions td{padding:8px 8px;text-align:center;border-bottom:1px solid #e9eef2;vertical-align:middle;overflow-wrap:anywhere}.actions th{font-size:11px;font-weight:650;background:#f7f9fb}.actions th:first-child,.actions td:first-child{width:49px;font-weight:650;background:#f7f9fb}.actions td{font-size:13px;font-weight:550}.actions tr:last-child td{border-bottom:0}.actions .cancel{color:var(--red);background:var(--redbg);font-weight:700}.actions .add{color:var(--green);background:var(--greenbg);font-weight:700}.actions .keep{color:var(--ink)}.actions .empty{color:#9aa7b0}.actions th.cancel-head{color:var(--red)}.actions th.add-head{color:var(--green)}.action-empty{text-align:center;padding:15px;color:var(--muted)}.export-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.export-group select{min-width:110px}.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:15px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;background:var(--navy);color:white;box-shadow:0 5px 22px #19344622;border-radius:8px;z-index:100;max-width:calc(100% - 24px);font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}.toast.error{background:#9b3036}.hidden{display:none!important}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:950px){.tables{grid-template-columns:1fr}.instruction-grid{grid-template-columns:1fr 1fr}}@media(max-width:660px){.page{padding:0 10px 20px}.mast{padding:16px 0}.mast .page{padding:0 12px}.mast-row{gap:8px}h1{font-size:20px}.toolbar{gap:6px}.toolbar button{padding:8px 10px;font-size:12px}.toolbar .spacer{display:none}.panel-head,.panel-body{padding:11px}.roster{padding:10px 11px}.fields{gap:8px}.field{min-width:100px;flex:1}.field.grow{flex-basis:100%}.field select{font-size:13px}.allocation th,.allocation td{padding:7px 5px;font-size:12px}.allocation th{font-size:10px}.allocation td select{min-width:70px;font-size:12px}.allocation .change{font-size:10px;padding:3px 4px}.instruction-grid{grid-template-columns:1fr}.instructions .panel-body{padding:10px}.actions th,.actions td{padding:8px 5px}.export-group{width:100%}.export-group select{flex:1;min-width:90px}.notice{font-size:12px;padding:9px 10px}.tags{gap:3px}.tag{font-size:11px;padding:1px 5px}.footer{font-size:11px}.mast .period-chip{font-size:12px;padding:5px 8px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -53,40 +53,502 @@ input,select{background:#fffdf5;border:1px solid #d6c6a7;color:var(--ink);border
 @media(max-width:660px){.module-nav{gap:6px}.module-tab{padding:10px 6px;gap:5px;flex-direction:column;text-align:center;align-items:center}.module-tab strong{font-size:12px;white-space:nowrap}.module-tab small{display:none}.tab-num{width:25px;height:28px;font-size:10px}.module-bottom{padding:10px}.module-bottom button{width:100%;margin:0}.battle-tables .allocation td,.battle-tables .allocation th{padding:9px 11px}.schedule-fields .field.grow{max-width:none}.schedule-fields .field{min-width:96px}.toolbar-stage{width:100%;font-size:11px}}
 
 
-.author-credit{margin-top:12px;padding-top:12px;border-top:1px solid #d8c8a7;text-align:center;color:#8a7b60;font-size:12px;line-height:1.8}.author-credit p:first-child{font-weight:650;color:#786640}
+/* Compact kingdom control room: four modules, two or four compact inputs. */
+.page{max-width:1420px}.mast{padding:18px 0 20px}.royal-crest{width:51px;height:61px}
+.toolbar{padding:12px 0;gap:7px}.toolbar button{padding:6px 12px;font-size:13px}
+.module-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.module-tab{padding:9px 12px;gap:8px;min-height:48px;justify-content:center}
+.module-tab strong{font-size:14px;white-space:nowrap}.tab-num{width:25px;height:30px;font-size:11px}
+.panel{margin-bottom:12px}.panel-head{padding:11px 14px}.panel-body{padding:12px 14px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px}
+.fields .field{min-width:0;max-width:none}.fields .field.grow{grid-column:span 2;min-width:0;max-width:none}
+.schedule-fields .field.grow{grid-column:auto}.schedule-fields button{width:100%;min-width:0;padding:7px 5px;font-size:13px;white-space:normal}
+.fields select,.fields input{min-height:34px;padding:5px 8px}
+.roster-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0}
+.ally-row{grid-template-columns:28px minmax(0,1fr);gap:5px 7px;padding:8px}
+.rank-emblem{width:27px;height:36px}.rank-emblem span{font-size:16px}.rank-emblem small{font-size:9px}
+.ally-fields label{display:none}.ally-fields input{min-height:31px;padding:4px 7px;font-size:13px}
+.ally-controls{grid-column:2;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:3px}
+.ally-controls button{padding:3px 1px;font-size:11px;min-height:26px;white-space:nowrap}
+.add-row{margin-top:5px}.add-row label{display:none}
+.route-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:12px;align-items:start}
+.route-inputs{container-type:inline-size}.route-inputs .panel-body{padding:12px}
+.time-block+ .time-block{margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.time-block h3{display:flex;align-items:center;gap:6px;margin-bottom:7px;color:#665a3f;font-size:14px}
+.time-block h3 svg{width:23px;height:23px}
+.time-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.time-card{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid #dfd0b0;background:#fffdf5;border-radius:7px;padding:7px}
+.time-card .time-label{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;line-height:1.35;min-height:17px}
+.time-label strong{white-space:nowrap;color:#786542}.time-label b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#355d48}
+.time-card select{width:100%;min-width:0;min-height:30px;font-size:12px;padding:3px 4px}
+.time-card.inactive{background:#f6f0e3;border-color:#e6ddca;color:#b3a68b}
+.time-card.inactive .time-label strong{color:#9b8e73}
+.time-empty{font-size:11px;color:#a2967d;line-height:30px}.time-card.pending select{border-color:#c9aa6b}
+.route-head-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.route-head-tools select,.route-head-tools button{min-height:31px;padding:4px 8px;font-size:12px}
+.route-row{padding:11px 12px;border:1px solid #dfd0af;border-radius:8px;background:#fffcf3;margin-bottom:8px}
+.route-row:last-child{margin-bottom:0}.route-row-title{font-size:11px;color:#8d7851;font-weight:750;margin-bottom:5px}
+.route-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:16px;line-height:1.55;font-weight:800;color:#345a45}
+.route-node{white-space:normal;overflow-wrap:anywhere;max-width:100%}.route-node.main{color:#345a45}.route-arrow{color:#b49c6e;font-weight:600}
+.route-detail{font-size:11px;color:#877958;margin-top:5px;overflow-wrap:anywhere}.route-line.empty{font-size:13px;color:#a99d85;font-weight:500}
+.route-alert{color:#9b4337;font-size:12px;margin-top:5px;overflow-wrap:anywhere}.route-note{font-size:12px;color:#827353;margin:9px 0 0;line-height:1.55}
+.route-preview .panel-head button{padding:6px 10px;font-size:12px}
+.credit{text-align:center;color:#867552;font-size:12px;line-height:1.7;margin-top:22px;padding-top:10px;border-top:1px solid #d8c9a9}.credit small{font-size:11px}
+.battle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:12px}
+.battle-tables{grid-template-columns:minmax(0,1fr)}.battle-tables .time-card select{min-height:33px}
+@container (max-width:570px){.time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.route-layout{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .field.grow{grid-column:auto}}
+@media(max-width:660px){.fields:not(.schedule-fields) .field.grow{grid-column:1/-1}.mast{padding:12px 0 14px}.royal-crest{width:39px;height:46px}.module-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.module-tab{flex-direction:row;min-height:40px;padding:6px;gap:6px}.module-tab strong{font-size:13px}.tab-num{width:23px;height:27px}
+.panel-head,.panel-body{padding:9px 10px}.route-inputs .panel-body{padding:9px}.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ally-row{grid-template-columns:23px minmax(0,1fr);padding:6px;gap:4px}.rank-emblem{width:22px;height:31px}.ally-controls{grid-column:1/-1}
+.battle-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px}.time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route-line{font-size:15px}.route-row{padding:9px}.toolbar button{font-size:12px;padding:6px 9px}}
+
+
+/* Kingdom administration shell — compact game-event panels, no external assets. */
+:root{--ink:#354939;--muted:#8a7a58;--line:#d9c69e;--paper:#fffaf0;--navy:#294c3e;--teal:#426b4c;--gold:#bd9b58;--radius:9px}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;background:#ede6d5;color:var(--ink);font-size:14px}
+.app-shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.sidebar{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:24px 15px 14px;overflow:auto;min-width:0;background:linear-gradient(155deg,#345948,#234536 75%);color:#f2e7c7;border-right:3px solid #bca16b;box-shadow:3px 0 15px #423c2720}
+.side-brand{display:flex;align-items:center;gap:9px;padding:0 0 20px;border-bottom:1px solid #e1c68d35}
+.side-brand .royal-crest{width:42px;height:51px;flex:none}
+.side-brand>div{min-width:0}.side-brand .eyebrow{font-size:9px;letter-spacing:.13em;line-height:1.4;margin:0 0 4px;color:#d7bd7f}
+.side-title{font-weight:800;font-size:16px;line-height:1.45;color:#fff1ce;overflow-wrap:anywhere}
+.side-sub{font-size:11px;color:#c8c8a6;margin-top:2px;letter-spacing:.12em}
+.side-period{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;margin:17px 0 19px;background:#1c392d70;border:1px solid #a08a5370;border-radius:6px;font-size:11px;color:#c9c3a6}
+.side-period strong{font-size:15px;color:#efcc7e;white-space:nowrap}
+.module-nav{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;min-width:0}
+.module-tab,.module-tab:hover:not(:disabled){display:flex;flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:11px;padding:11px 12px;min-height:45px;color:#e8dfc1;border:1px solid transparent;background:transparent;box-shadow:none;transform:none;white-space:normal}
+.module-tab:hover:not(:disabled){background:#ffffff0d;border-color:#e6c17c33}
+.module-tab svg{width:19px;height:19px;flex:none;color:#c7b17a}
+.module-tab strong{font-size:14px;font-weight:650;letter-spacing:.025em}
+.module-tab.active,.module-tab.active:hover{background:linear-gradient(110deg,#537552,#466c4b);border:1px solid #b5a067;border-left:3px solid #e4c47d;color:#fff5d7;padding-left:10px;box-shadow:0 2px 5px #142f2920}
+.module-tab.active svg{color:#f1ce82}
+.side-bottom{margin-top:auto;padding-top:22px}
+.side-rule{height:1px;background:#dac18a38;margin-bottom:12px}
+.side-actions{display:flex;flex-direction:column;gap:4px}
+.side-actions button,.side-actions button:hover:not(:disabled){display:flex;align-items:center;justify-content:flex-start;gap:10px;border:none;background:transparent;color:#ddd5b5;box-shadow:none;font-size:12px;min-height:33px;text-align:left;padding:6px 11px;transform:none}
+.side-actions button:hover:not(:disabled){background:#ffffff12}.side-actions svg{width:15px;height:15px;color:#cfb779}
+.side-credit{font-size:11px;line-height:1.65;text-align:left;color:#c5b98c;padding:16px 5px 0}
+.side-credit small{color:#b1b69d;font-size:10px;overflow-wrap:anywhere}
+.workspace{width:100%;max-width:1480px;margin:0 auto;min-width:0;padding:22px 25px 16px}
+.workspace-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 19px;min-height:58px}
+.page-kicker{color:#9b865c;font-size:11px;font-weight:650;letter-spacing:.04em;margin-bottom:3px}
+.page-kicker>span:first-child{color:#b6a47d;margin:0 5px}
+.workspace h1{font-size:25px;color:#34583f;letter-spacing:.04em;font-weight:800;text-shadow:none;line-height:1.35}
+.head-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:0;max-width:55%}
+#toolbarStage{font-size:11px;color:#857552}
+#toolbarStage:empty{display:none}
+#rosterTags{justify-content:flex-end;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 6px;line-height:1.4;border-radius:4px}
+.panel{background:#fffaf0;border:1px solid #d6c39b;box-shadow:0 2px 7px #7764400a;margin:0 0 12px;border-radius:9px}
+.panel-head{padding:10px 14px;background:linear-gradient(90deg,#f0e6cf,#fcf6e9);border-bottom:1px solid #dfcda7;gap:10px}
+.panel-head h2{font-size:16px;color:#3a5b43;letter-spacing:.025em}
+.panel-body{padding:13px 14px}
+.panel-head .quantity{font-size:10px;padding:2px 5px;color:#9a8053}
+.building-heading svg{width:25px;height:25px}
+.settings-panel .panel-body{padding:16px}
+.kingdom-field{max-width:430px;gap:5px}.kingdom-field input{width:100%}
+.roster{padding:0;border:none;background:transparent}
+.roster-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ally-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px 8px;padding:11px;background:#faf5e7;border:1px solid #deceae;border-radius:7px}
+.ally-row.first-rank{background:#f0f2df;border-color:#bdc699}
+.rank-emblem{grid-row:1;width:31px;height:39px}.rank-emblem span{font-size:16px}
+.ally-fields label{display:block;font-size:10px}
+.ally-fields input{font-size:14px;padding:4px 6px;min-height:32px;max-width:100%;background:#fffdf6}
+.ally-controls{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:5px;border-top:1px solid #ded1b4;padding-top:8px}
+.ally-controls button{min-height:29px;padding:4px;font-size:12px}
+.ally-controls button.remove-ally{color:#9f4f40}
+.add-row{display:grid;grid-template-columns:minmax(0,240px) auto;justify-content:start;gap:7px;margin:0}
+.add-row label{display:none}
+.fields.schedule-fields{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,1.35fr) minmax(112px,.9fr) minmax(112px,.9fr);gap:10px}
+.schedule-fields .field,.schedule-fields .field.grow{grid-column:auto;min-width:0;max-width:none}
+.schedule-fields button{min-height:34px;font-size:13px;padding:5px}
+input,select{border-color:#d3c19e;background:#fffdf6;color:#354939;border-radius:5px;min-height:34px}
+button{border-radius:6px}
+button.primary{background:linear-gradient(#63855a,#426d4b);border-color:#54774f;border-bottom:2px solid #315b3d}
+.notice{padding:7px 11px;font-size:12px;line-height:1.5;border-radius:6px;margin-bottom:12px}
+.schedule-title{margin:4px 0 9px}.schedule-title h2{font-size:15px}.basis-label{font-size:11px;padding:3px 6px}
+#tables,.battle-tables{display:block}.tables>.panel{margin-bottom:12px}
+.building-grid,.battle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px;gap:8px}
+.building-card,.battle-grid .time-card{background:#faf5e7;border:1px solid #e0d2b3;border-radius:6px;min-width:0;padding:9px;display:flex;flex-direction:column;gap:6px}
+.building-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:19px}
+.building-top strong,.battle-grid .time-label strong{font-size:13px;color:#7b663f;white-space:nowrap;font-weight:800}
+.plan-status{font-size:10px;font-weight:650;color:#98886b;white-space:nowrap}
+.plan-status.add{color:#3c7148}.plan-status.cancel{color:#a34e40}.plan-status.transfer{color:#a27b34}
+.building-card.add,.building-card.transfer{border-color:#c4cfad;background:#f7f8eb}.building-card.cancel{border-color:#e1c2b0;background:#fdf2e8}
+.building-assignment{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:5px}
+.building-assignment.compare{grid-template-columns:minmax(32px,.75fr) 13px minmax(0,1.25fr)}
+.old-owner{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7f8069;font-weight:600}
+.old-owner.leaving{color:#a4473b;font-weight:750}
+.assignment-arrow{color:#b5a17b;text-align:center;font-size:12px}
+.plan-control{min-width:0}.plan-select{width:100%;min-width:0;max-width:100%;font-size:13px;padding:5px 6px;min-height:34px;font-weight:700}
+.building-card.add select,.building-card.transfer select{border-color:#b4c398;background:#eef4df;color:#406b45}
+.building-card.cancel select{border-color:#dfb6a4;background:#fae9df;color:#a14c3e}
+.plan-value{display:block;padding:6px 4px;font-size:13px;overflow-wrap:anywhere;font-weight:750}
+.battle-grid .time-card select{font-size:14px;min-height:34px;padding:5px 8px}
+.battle-grid .time-card{gap:5px;padding:8px 10px}
+.module-bottom{background:#f5eed9;border:1px solid #d6c39c;border-radius:7px;padding:10px 12px;margin-bottom:12px}
+.module-bottom button{padding:8px 14px;font-size:13px}.module-bottom .muted{font-size:11px}
+.instructions .panel-head{border-top:0;background:linear-gradient(90deg,#efe4ca,#faf4e5)}
+.instruction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.instructions .panel-body{padding:12px}
+.ally-card{border-radius:7px;box-shadow:none}
+.ally-card-title{padding:8px 11px;font-size:14px;border-bottom:2px solid #c4a66c}
+.actions th,.actions td{padding:8px 5px;font-size:12px}.actions th{font-size:11px}
+.actions th:first-child,.actions td:first-child{width:46px}
+.export-group{gap:6px}.export-group button,.export-group select{font-size:12px;min-height:31px;padding:5px 8px}
+.route-layout{display:block}
+.route-inputs{container-type:normal}.route-inputs .panel-body{padding:12px}
+.time-block+ .time-block{margin-top:10px;padding-top:9px}
+.time-block h3{font-size:13px;margin-bottom:7px;color:#7d693f}
+.time-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.time-card{padding:8px 9px;gap:5px;background:#faf5e7;border:1px solid #dfd0b0}
+.time-card .time-label{font-size:12px}.time-card select{min-height:32px;font-size:13px;padding:4px 6px}
+.time-card.pending select{border-color:#ccb080;background:#fffaf0}
+.route-preview .panel-body{padding:4px 14px 12px}
+.route-row{display:grid;grid-template-columns:75px minmax(0,1fr);gap:8px 14px;align-items:baseline;padding:13px 0;border:0;border-bottom:1px solid #e1d5b9;border-radius:0;background:transparent;margin:0}
+.route-row:last-child{border-bottom:0}
+.route-row-title{font-size:12px;color:#957844;font-weight:750;margin:0;white-space:nowrap}
+.route-line{font-size:17px;line-height:1.5;gap:4px 8px;font-weight:800}
+.route-node{color:#3b6048}.route-node.main{color:#3b6048}.route-arrow{color:#ae945e}
+.route-alert{grid-column:2;margin:0}
+.route-note{font-size:11px;color:#84734f;border-top:1px solid #e1d5b9;padding-top:10px;margin:2px 0 0}
+#routeStatus:not(:empty){padding-top:8px}
+.empty-note{font-size:13px;color:#9b8967;padding:8px 0}
+.footer{display:flex;gap:10px;justify-content:space-between;margin:16px 0 0;font-size:11px;color:#948667}
+@media(max-width:1100px){
+  .app-shell{grid-template-columns:200px minmax(0,1fr)}.sidebar{padding:20px 12px 12px}
+  .workspace{padding:20px 17px 16px}
+  .roster-grid,.building-grid,.battle-grid,.time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields.schedule-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .app-shell{display:block}.sidebar{position:relative;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:11px 12px 10px;border-right:0;border-bottom:3px solid #c1a568;box-shadow:none}
+  .side-brand{border:0;padding:0;gap:7px}.side-brand .royal-crest{width:33px;height:40px}.side-brand .eyebrow{font-size:9px;margin-bottom:2px}.side-title{font-size:15px}.side-sub{display:none}
+  .side-period{margin:0;padding:5px 8px;align-self:center;gap:4px;flex-direction:column;font-size:9px}.side-period strong{font-size:13px}
+  .module-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .module-tab,.module-tab:hover:not(:disabled),.module-tab.active,.module-tab.active:hover{flex-direction:column;justify-content:center;text-align:center;padding:7px 2px;gap:4px;min-height:50px;border:1px solid transparent}
+  .module-tab.active,.module-tab.active:hover{border-color:#b5a067;border-bottom:2px solid #e4c47d}
+  .module-tab svg{width:17px;height:17px}.module-tab strong{font-size:11px;letter-spacing:0;white-space:nowrap}
+  .side-bottom{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;padding:0;margin:0}
+  .side-rule{display:none}.side-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .side-actions button,.side-actions button:hover:not(:disabled){justify-content:center;font-size:11px;gap:4px;padding:5px 2px;min-height:29px;border:1px solid #e1cb8c35;background:#1d3b2b45}
+  .side-actions svg{width:13px;height:13px}.side-credit{text-align:center;font-size:10px;padding:0;line-height:1.35}.side-credit small{font-size:9px}
+  .workspace{padding:13px 10px 15px}.workspace-header{gap:7px;align-items:center;margin-bottom:12px;min-height:45px}
+  .workspace h1{font-size:21px}.page-kicker{font-size:10px}.head-meta{max-width:49%}#toolbarStage{font-size:10px}
+  .tag{font-size:10px;padding:2px 4px}.panel-head,.panel-body{padding:10px}
+  .panel-head h2{font-size:15px}.panel-head{gap:6px}.panel{margin-bottom:10px}
+  .roster-grid,.building-grid,.battle-grid,.time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .building-grid,.battle-grid{padding:8px}.building-card,.battle-grid .time-card{padding:7px}
+  .building-assignment.compare{grid-template-columns:minmax(28px,.7fr) 10px minmax(0,1.3fr);gap:3px}
+  .old-owner{font-size:11px}.plan-select{font-size:12px;padding:4px 3px;min-height:32px}
+  .plan-status{font-size:10px}.instruction-grid{grid-template-columns:1fr}
+  .module-bottom button{width:auto;max-width:100%;white-space:normal;margin-left:auto}
+  .route-row{grid-template-columns:55px minmax(0,1fr);gap:6px;padding:10px 0}
+  .route-row-title{font-size:11px}.route-line{font-size:15px;gap:3px 5px}
+  .route-preview .panel-body{padding:4px 10px 10px}
+  .route-inputs .panel-body{padding:9px}.footer{font-size:10px}
+}
+@media(max-width:340px){.module-tab strong{font-size:10px}.head-meta{display:none}.building-assignment.compare{grid-template-columns:minmax(0,1fr)}.assignment-arrow{display:none}.old-owner{font-size:10px}.side-actions button span{font-size:10px}}
+
+
+/* round-12 refinements */
+.kingdom-field input[readonly]{background:#f3efdf;color:#5f6c52;font-weight:700;cursor:default}
+.roster-grid{grid-template-columns:1fr;max-width:560px}
+.ally-row{grid-template-columns:38px minmax(0,1fr);align-items:start}
+.assignment-solo,.assignment-compare{display:grid;gap:6px}
+.assignment-compare{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:end}
+.assignment-col{min-width:0}
+.assignment-label{display:block;font-size:10px;line-height:1.3;color:#a1895e;margin-bottom:3px}
+.assignment-name{display:block;font-size:16px;font-weight:800;line-height:1.35;color:#59644f}
+.assignment-name.leaving{color:#b25543}
+.transfer-tip{margin-top:7px;padding:6px 8px;border-radius:6px;background:#fff0da;border:1px solid #ebc78a;color:#8a6231;font-size:12px;line-height:1.45}
+.building-card.transfer{border-color:#dfb455;background:#fff7e7;box-shadow:0 0 0 1px #f3d99f inset}
+.plan-status{padding:2px 7px;border-radius:999px;background:#efead9}
+.plan-status.transfer{background:#ffe2a9;color:#8c5f10;font-weight:800}
+.building-card.transfer .assignment-arrow{color:#c0881d;font-size:16px;font-weight:800}
+.building-card.transfer .plan-select,.building-card.transfer .plan-value{background:#fffef7;border-color:#d5b06a}
+.route-head-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.route-head-tools .control-row{display:flex;align-items:center;gap:6px}
+.route-head-tools .control-row label{font-size:12px;color:#8e7a58;white-space:nowrap}
+.route-head-tools select{min-width:128px}
+#localStatus:empty{display:none}
+.footer{justify-content:flex-end}
+@media(max-width:760px){
+  .roster-grid{max-width:none}
+  .assignment-compare{grid-template-columns:1fr}
+  .assignment-compare .assignment-arrow{display:none}
+  .route-head-tools{width:100%}
+  .route-head-tools .control-row{flex:1 1 48%;min-width:0}
+  .route-head-tools select{width:100%;min-width:0}
+}
+
+
+/* refinement pack */
+.roster-grid{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.ally-row{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid #d8ccb1;border-radius:12px;background:#f8f5ea;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.ally-row.first-rank{background:#eef4df;border-color:#cbd8a8}
+.ally-top{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center}
+.rank-emblem{grid-row:auto;align-self:center;justify-self:start;width:42px;height:48px;border-radius:10px;background:linear-gradient(180deg,#bfa56b,#b18f4d);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff9e8;font-weight:800;line-height:1.05}
+.ally-fields{display:flex;flex-direction:column;gap:6px}
+.ally-fields label{font-size:12px;color:#9a8053}
+.ally-fields input{width:100%}
+.ally-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ally-controls button{min-width:0}
+.remove-ally{color:#a64635}
+.add-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;max-width:560px}
+.transfer-summary{margin-bottom:12px}
+.transfer-summary-box{padding:12px;border:1px solid #ead3a0;border-radius:10px;background:#fff7e8}
+.transfer-summary-title{font-weight:800;color:#8a6231;margin-bottom:10px}
+.transfer-summary-list{display:flex;flex-wrap:wrap;gap:8px}
+.transfer-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:#fff1d9;border:1px solid #eccb87;font-size:13px;color:#7a5930}
+.transfer-chip-type{font-weight:800;color:#915f10}
+.building-card.transfer{border-color:#e0c37d;background:#fff8e8;box-shadow:0 0 0 1px #efd7a2 inset}
+.plan-status.transfer{background:#ffe1a6;color:#8c5f10;font-weight:800}
+.transfer-tip{margin-top:9px;padding:8px 10px;border-radius:8px;background:#fff1da;border:1px solid #e8c687;color:#815924;font-size:12px;line-height:1.5;font-weight:600}
+.ally-card.active{border-color:#d5ba73;box-shadow:0 0 0 1px #ead59e inset}
+.ally-card.active .ally-card-title{background:#4c7a51;color:#fff5dc}
+.route-head-tools .control-row.compact:nth-child(2){display:none}
+.route-priority-panel{margin-bottom:10px}
+.route-priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.route-priority-grid .time-card{background:#f7f4e9}
+.route-priority-grid .time-label{font-weight:700}
+@media (max-width:980px){
+  .route-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .roster-grid{max-width:none}
+  .ally-controls{grid-template-columns:1fr}
+  .add-row{grid-template-columns:1fr}
+  .route-priority-grid{grid-template-columns:1fr}
+}
+
+/* Compact one-alliance-per-row management list. */
+#rosterModule .settings-panel{display:none}
+#rosterModule .roster-panel{max-width:920px}
+#rosterRows{display:flex;flex-direction:column;gap:7px;max-width:none;margin:0 0 13px}
+#rosterRows .ally-row{display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:14px;padding:10px 12px;border-radius:7px}
+#rosterRows .ally-top{grid-template-columns:32px minmax(0,1fr);gap:10px}
+#rosterRows .rank-emblem{width:31px;height:39px}
+#rosterRows .ally-fields label{display:none}
+#rosterRows .ally-fields input{min-height:35px;font-size:14px}
+#rosterRows .ally-controls{grid-template-columns:1fr 1fr 1.15fr;gap:6px;padding:0;border:0}
+#rosterRows .ally-controls button{min-height:33px}
+#rosterModule .add-row{grid-template-columns:minmax(0,1fr) 100px;max-width:100%;width:100%;padding-top:10px;border-top:1px solid #ddcba7}
+#rosterModule .add-row input{min-width:0;width:100%}
+.building-card.transfer{border-left:4px solid #b88a3b}
+.transfer-summary:empty{display:none}
+.transfer-chip{border-radius:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #rosterRows .ally-row{grid-template-columns:1fr;gap:7px;padding:8px 10px}
+ #rosterRows .ally-controls{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:6px;border-top:1px solid #ded1b4}
+ #rosterModule .add-row{grid-template-columns:minmax(0,1fr) 82px}
+ .route-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* C-style alliance registry and event-aware route layout. */
+#rosterModule .roster-split{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(300px,1.25fr);align-items:start;gap:14px;max-width:1080px;margin:0 auto}
+#rosterModule .roster-list-panel,#rosterModule .roster-edit-panel{min-width:0;margin:0;max-width:none}
+.roster-list{display:flex;flex-direction:column;gap:7px}
+.roster-entry,.roster-entry:hover:not(:disabled){width:100%;min-height:57px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:7px 11px;background:#f5eedc;border:1px solid #dfcfac;box-shadow:none;text-align:left;transform:none}
+.roster-entry:hover:not(:disabled){border-color:#b5bd8d;background:#f3f2df}
+.roster-entry.selected,.roster-entry.selected:hover{background:#e8efda;border-color:#a7bb90;box-shadow:inset 3px 0 #648255}
+.roster-entry .rank-emblem,.editor-identity .rank-emblem{width:31px;height:37px;border-radius:3px;flex:none;clip-path:polygon(2% 0,98% 0,98% 70%,50% 100%,2% 70%);background:#b79a61}
+.roster-entry .rank-emblem.main-rank,.editor-identity .rank-emblem.main-rank{background:#648353}
+.roster-entry .rank-emblem span,.editor-identity .rank-emblem span{font-size:16px}
+.roster-entry .rank-emblem small,.editor-identity .rank-emblem small{font-size:9px}
+.roster-entry-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;color:#34583f;font-weight:800}
+.roster-entry-chevron{font-size:23px;font-weight:400;color:#ac996c}
+.roster-add{width:100%;margin-top:13px;min-height:36px;color:#486d4c;background:#f8f5e7;border:1px dashed #b7b590}
+#allyEditor{display:flex;flex-direction:column;gap:17px}
+.editor-identity{display:flex;align-items:center;gap:11px;padding:12px;background:#f4edda;border:1px solid #e0d1af;border-radius:6px}
+.editor-identity>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.editor-identity strong{font-size:16px;color:#385b43;overflow-wrap:anywhere}
+.editor-identity small{color:#94805a;font-size:11px}
+.editor-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(105px,1fr);gap:13px;align-items:end}
+.editor-fields .field{min-width:0;max-width:none}.editor-fields input,.editor-fields select{width:100%;min-width:0;min-height:38px}
+.editor-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #dfd0af;padding-top:12px}
+.editor-actions .primary{flex:1;min-height:38px}
+.editor-actions .remove-ally{color:#a64a3d;min-height:38px;background:#fbf1e4;border-color:#d9bba1}
+.editor-error{font-size:12px;color:#a64a3d}.editor-error:empty{display:none}
+.event-settings .event-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px}
+.event-control{display:flex;align-items:center;gap:11px;border:1px solid #decda8;background:#f7f0df;border-radius:7px;padding:10px 12px;min-width:0}
+.event-mark{display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid #dbc69a;border-radius:6px;background:#efe1be;color:#9c7c40;font-size:25px}
+.event-control strong{display:block;color:#385b43;font-size:14px}.event-control small{display:block;margin-top:4px;color:#8b7952;font-size:11px}
+.bear-info{flex:1;min-width:0}.bear-time{display:flex;align-items:center;gap:7px;margin-top:5px;color:#8a7953}
+.bear-time select{min-height:31px;min-width:0;padding:3px 6px}.bear-time b{color:#3e6046;font-size:13px;white-space:nowrap}
+.bear-toggle{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#77663e;font-size:12px}
+.bear-toggle input{accent-color:#537850;width:17px;height:17px;min-height:0;margin:0;cursor:pointer}
+.event-settings .route-head-tools label{color:#8b7952;font-size:12px}
+.route-priority-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.route-priority-grid .time-card{padding:8px;min-width:0}
+.route-priority-grid .time-card select{width:100%;min-width:0}
+.route-preview .route-row{grid-template-columns:118px minmax(0,1fr);padding:13px 2px}
+.route-preview .route-row-title{white-space:normal;line-height:1.4}
+.route-event-row{display:flex;align-items:center;gap:10px;padding:12px 13px;margin:8px 0;border:1px solid #d8c18e;border-radius:6px;background:#f1e3be;color:#815f2e;font-size:15px;line-height:1.55}
+.route-event-row.noonReturn{background:#f6efdb;border-color:#e1d0a9;color:#785f36}
+.event-tick{flex:none;display:grid;place-items:center;width:25px;height:25px;font-size:19px;color:#a0854b}
+.route-preview .notice{margin:8px 0;padding:8px 10px;font-size:12px;line-height:1.55}
+.route-preview .route-line{min-width:0}
+@media(max-width:1100px){.route-priority-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.event-settings .event-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+ #rosterModule .roster-split{grid-template-columns:1fr;gap:10px;max-width:none}
+ .roster-entry{min-height:46px;padding:5px 10px}.roster-entry-name{font-size:14px}
+ .editor-fields{gap:8px;grid-template-columns:minmax(0,1.35fr) minmax(95px,1fr)}
+ #allyEditor{gap:12px}.editor-identity{padding:8px}
+ .event-settings .event-grid{grid-template-columns:1fr;gap:6px}.event-control{padding:8px;gap:7px}
+ .event-mark{width:31px;height:31px;font-size:20px}
+ .route-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route-preview .route-row{grid-template-columns:1fr;gap:4px;padding:11px 0}
+ .route-event-row{padding:9px 7px;font-size:13px;gap:6px}.event-tick{width:20px;font-size:16px}
+ .event-settings .route-head-tools{width:auto}
+}
+
+/* Unified royal registry; uses the same workspace width as the other modules. */
+#rosterModule .registry-panel{width:100%;max-width:none;margin:0}
+.registry-heading{min-height:49px;padding:13px 19px}
+.registry-heading h2{font-size:17px}
+.registry-heading small{color:#8c7953;font-size:12px}
+.registry-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:clamp(460px,66vh,710px);align-items:stretch}
+.registry-list-pane{min-width:0;display:flex;flex-direction:column;gap:15px;padding:clamp(20px,2.2vw,34px);background:#f5eedc;border-right:1px solid #ddcca6;border-radius:0 0 0 8px}
+.registry-label{font-size:12px;color:#8d774b;font-weight:700;letter-spacing:.06em}
+.registry-list-pane .roster-list{flex:1;gap:11px;justify-content:flex-start;min-width:0}
+.registry-list-pane .roster-entry,.registry-list-pane .roster-entry:hover:not(:disabled){min-height:clamp(56px,7.4vh,76px);padding:10px 15px;gap:14px;background:#fffaf0;border-color:#dfd0ad}
+.registry-list-pane .roster-entry.selected,.registry-list-pane .roster-entry.selected:hover{background:#e4edd4;border-color:#a4b88d;box-shadow:inset 4px 0 #648353}
+.registry-list-pane .roster-entry .rank-emblem{width:35px;height:42px}
+.registry-list-pane .roster-entry-name{font-size:16px}
+.registry-list-pane .roster-add{margin:0;min-height:43px;font-weight:650;background:#faf5e6}
+.registry-editor-pane{min-width:0;display:flex;align-items:center;justify-content:center;padding:clamp(23px,3vw,48px);background:#fffaf0;border-radius:0 0 8px 0}
+#allyEditor{width:100%;max-width:520px;gap:clamp(15px,2.1vh,24px)}
+.registry-edit-title{font-size:13px;font-weight:600;line-height:1.4;text-align:center;color:#8a7954;margin:0;overflow-wrap:anywhere}
+#allyEditor .editor-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 0 20px;background:transparent;border:0;border-bottom:1px solid #e1d4b6;border-radius:0}
+#allyEditor .editor-identity .rank-emblem{width:76px;height:89px;clip-path:polygon(2% 3%,50% 0,98% 3%,98% 64%,50% 100%,2% 64%);background:linear-gradient(160deg,#d1b474,#a98848);box-shadow:none}
+#allyEditor .editor-identity .rank-emblem.main-rank{background:linear-gradient(160deg,#72935d,#41694b)}
+#allyEditor .editor-identity .rank-emblem span{font-size:36px;line-height:1.05}
+#allyEditor .editor-identity .rank-emblem small{font-size:13px;color:#fff0cc}
+#allyEditor .editor-identity>div{align-items:center;gap:5px;max-width:100%;text-align:center}
+#allyEditor .editor-identity strong{font-size:28px;line-height:1.3;letter-spacing:.045em}
+#allyEditor .editor-identity>div small{font-size:12px;color:#9a8459}
+#allyEditor .editor-fields{grid-template-columns:minmax(0,1fr);gap:15px}
+#allyEditor .editor-fields .field label{font-size:13px;font-weight:600;color:#8a764e}
+#allyEditor .editor-fields input,#allyEditor .editor-fields select{width:100%;font-size:15px;min-height:43px;padding:9px 12px}
+#allyEditor .editor-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;padding-top:16px}
+#allyEditor .editor-actions button{min-height:42px;font-size:14px;font-weight:650;width:100%;min-width:0}
+#allyEditor .editor-actions:has(#editRemove.hidden){grid-template-columns:1fr}
+
+/* Full-size native image preview. No touch/context-menu suppression. */
+body.picture-open{overflow:hidden}
+.picture-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:#203c32bc;padding:20px}
+.picture-dialog{display:flex;flex-direction:column;width:min(100%,900px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);min-height:0;overflow:hidden;background:#fffaf0;border:1px solid #d3b97e;border-radius:11px;box-shadow:0 12px 45px #122b2380}
+.picture-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 17px;background:#315643;color:#fff2d1;border-bottom:2px solid #bea164;flex:none}
+.picture-header h2{font-size:17px;color:#fff2d1;line-height:1.4;margin:0}
+.picture-header button{min-height:35px;flex:none;padding:5px 12px;border-color:#a99b72;background:#486c50;color:#fff4d6;box-shadow:none}
+.picture-tools{padding:12px 16px;border-bottom:1px solid #d9c69e;background:#f5ecd6;flex:none}
+.picture-tools p{font-size:13px;line-height:1.6;color:#6c5a37;margin:0}
+.picture-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.picture-buttons:has(> .hidden):not(:has(> :not(.hidden))){display:none}
+.picture-buttons button{font-size:12px;min-height:35px;padding:6px 12px}
+.picture-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#eae1cb;padding:14px}
+.picture-scroll img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto;background:#fffaf0;object-fit:contain;-webkit-touch-callout:default!important;-webkit-user-select:auto;user-select:auto;touch-action:auto;pointer-events:auto}
+.picture-scroll img:not([src]){min-height:120px;background:#f4eddb}
+.picture-overlay.hidden{display:none!important}
+
+/* Avoid a cramped desktop shell on tablets and phones. Keep input controls large
+   enough for fingers without stretching the desktop workspace. */
+@media(min-width:761px) and (max-width:1100px){
+ .registry-layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:clamp(440px,65vh,650px)}
+ .registry-list-pane{padding:18px 14px}.registry-editor-pane{padding:23px 18px}
+ .registry-list-pane .roster-entry,.registry-list-pane .roster-entry:hover:not(:disabled){padding:8px 9px;gap:9px}
+}
+@media(max-width:760px){
+ .workspace{padding:13px 10px max(16px,env(safe-area-inset-bottom))}
+ .registry-heading{padding:11px 12px;min-height:43px}
+ .registry-layout{grid-template-columns:1fr;min-height:0}
+ .registry-list-pane{padding:13px 11px;gap:10px;border-right:0;border-bottom:1px solid #ddcca6;border-radius:0}
+ .registry-list-pane .roster-list{gap:6px}
+ .registry-list-pane .roster-entry,.registry-list-pane .roster-entry:hover:not(:disabled){min-height:48px;padding:6px 10px;gap:10px}
+ .registry-list-pane .roster-entry .rank-emblem{width:28px;height:33px}
+ .registry-list-pane .roster-entry-name{font-size:15px}
+ .registry-list-pane .roster-add{min-height:42px}
+ .registry-editor-pane{padding:20px 15px;border-radius:0 0 8px 8px}
+ #allyEditor{gap:12px;max-width:none}
+ #allyEditor .editor-identity{flex-direction:row;justify-content:flex-start;gap:12px;padding-bottom:13px}
+ #allyEditor .editor-identity .rank-emblem{width:47px;height:56px}
+ #allyEditor .editor-identity .rank-emblem span{font-size:23px}
+ #allyEditor .editor-identity .rank-emblem small{font-size:10px}
+ #allyEditor .editor-identity>div{align-items:flex-start;text-align:left}
+ #allyEditor .editor-identity strong{font-size:23px}
+ .registry-edit-title{text-align:left;font-size:12px}
+ #allyEditor .editor-fields{gap:12px}
+ #allyEditor .editor-fields input,#allyEditor .editor-fields select{font-size:16px;min-height:44px}
+ #allyEditor .editor-actions button{min-height:44px}
+ .picture-overlay{padding:0;align-items:stretch}
+ .picture-dialog{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}
+ .picture-header{padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+ .picture-header button{min-height:40px}
+ .picture-tools{padding:9px 12px}.picture-tools p{font-size:12px}
+ .picture-buttons button{min-height:39px}
+ .picture-scroll{padding:8px 8px max(12px,env(safe-area-inset-bottom))}
+ .time-card select,.building-card select,.battle-grid select,.schedule-fields select,.event-settings select{min-height:38px}
+ .module-tab,.module-tab:hover:not(:disabled),.module-tab.active,.module-tab.active:hover{min-height:52px}
+}
+@media(max-width:350px){.module-tab strong{font-size:10px}.event-settings .bear-control{flex-wrap:wrap}.editor-actions{gap:7px}}
+
 </style>
 </head>
 <body>
-<header class="mast"><div class="page"><div class="mast-row"><div><div class="brand-lockup"><svg class="royal-crest" viewBox="0 0 68 80" aria-hidden="true"><path d="M4 5 34 1 64 5v35c0 17-10 28-30 38C14 68 4 57 4 40Z" fill="#e5bb69" stroke="#f8e3ab" stroke-width="1.5"/><path d="M9 10 34 6l25 4v30c0 14-8 24-25 33C17 64 9 54 9 40Z" fill="#305b4f" stroke="#8b6f39" stroke-width="1.4"/><path d="M19 47V27h6v-6h6v6h6v-6h6v6h6v20H19Z" fill="#f3dd9e"/><path d="M30 47V36a4 4 0 0 1 8 0v11" fill="#305b4f"/><path d="M34 19V10l11 3-11 4M16 51h36" fill="#e5bb69" stroke="#e5bb69" stroke-width="2" stroke-linecap="round"/></svg><div><div class="eyebrow">王国事务所 · KINGDOM COMMAND</div><h1 id="brand">185区奔奔王国</h1><p class="sub">要塞与遗迹 · 联盟调度</p></div></div></div><div class="mast-right"><div class="period-ribbon-label">征战纪元</div><div class="period-chip" id="periodChip"></div></div></div></div></header>
-<main class="page">
-  <div class="toolbar" id="toolbar">
-    <button id="importBtn">导入存档</button><input type="file" id="fileInput" accept=".json,application/json" class="visually-hidden" tabindex="-1">
-    <button id="saveBtn">保存本期 JSON</button>
-    <button id="undoBtn" disabled>撤销</button>
-    <span class="spacer"></span><span class="toolbar-stage" id="toolbarStage"></span>
-  </div>
-  <section class="panel">
-    <div class="panel-body fields">
-      <div class="field grow"><label for="kingdom">王国名称</label><input id="kingdom" maxlength="40"></div>
-      
-      
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="side-brand"><svg class="royal-crest" viewBox="0 0 68 80" aria-hidden="true"><path d="M4 5 34 1 64 5v35c0 17-10 28-30 38C14 68 4 57 4 40Z" fill="#e5bb69" stroke="#f8e3ab" stroke-width="1.5"/><path d="M9 10 34 6l25 4v30c0 14-8 24-25 33C17 64 9 54 9 40Z" fill="#305b4f" stroke="#8b6f39" stroke-width="1.4"/><path d="M19 47V27h6v-6h6v6h6v-6h6v6h6v20H19Z" fill="#f3dd9e"/><path d="M30 47V36a4 4 0 0 1 8 0v11" fill="#305b4f"/><path d="M34 19V10l11 3-11 4M16 51h36" fill="#e5bb69" stroke="#e5bb69" stroke-width="2" stroke-linecap="round"/></svg><div><div class="eyebrow">185 · KINGDOM</div><div class="side-title" id="brand">185区奔奔王国</div><div class="side-sub">要塞 · 遗迹</div></div></div>
+    <div class="side-period"><span>当前期数</span><strong id="periodChip"></strong></div>
+    <nav class="module-nav" aria-label="功能模块"><button class="module-tab" data-view="roster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 19v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5"/></svg><span><strong>联盟管理</strong></span></button><button class="module-tab" data-view="init"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3m0 1h14l-3 5 3 5H5"/><path d="M2 22h7"/></svg><span><strong>战果初始化</strong></span></button><button class="module-tab" data-view="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="15" height="16" rx="2"/><rect x="9" y="2" width="7" height="5" rx="1"/><path d="m9 12 2 2 4-4m-6 8h7"/></svg><span><strong>报名调度</strong></span></button><button class="module-tab" data-view="settle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v17l-7-4-7 4Z"/><path d="m8 10 3 3 5-6"/></svg><span><strong>本期结算</strong></span></button><button class="module-tab" data-view="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M8 5h9a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h9"/></svg><span><strong>行动路线</strong></span></button></nav>
+    <div class="side-bottom">
+      <div class="side-rule"></div>
+      <div class="side-actions">
+        <button id="importBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>导入存档</span></button>
+        <button id="saveBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span>保存 JSON</span></button>
+        <button id="undoBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg><span>撤销修改</span></button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" class="visually-hidden" tabindex="-1">
+      <div class="side-credit">作者：可爱多<br><small>注：如使用过程中有BUG请联系可爱多</small></div>
     </div>
-    <details class="roster" id="rosterDetails">
-      <summary><span class="roster-label">联盟名册</span><span class="tags" id="rosterTags"></span></summary>
-      <div id="rosterRows" class="roster-grid"></div>
-      <div class="add-row"><label for="newAlliance">招募 / 新增联盟</label><input id="newAlliance" maxlength="20" placeholder="新增联盟名称" aria-label="新增联盟名称"><button id="addBtn">＋ 添加</button></div>
-    </details>
-  </section>
-
-  <nav class="module-nav" aria-label="功能模块">
-    <button class="module-tab" data-view="init"><span class="tab-num">01</span><span><strong>战果初始化</strong><small>任意一期建立起点</small></span></button>
-    <button class="module-tab" data-view="schedule"><span class="tab-num">02</span><span><strong>报名调度</strong><small>分配建筑与操作指令</small></span></button>
-    <button class="module-tab" data-view="settle"><span class="tab-num">03</span><span><strong>本期结算</strong><small>确认占领并进入下一期</small></span></button>
-  </nav>
+  </aside>
+  <main class="workspace">
+    <header class="workspace-header">
+      <div><div class="page-kicker">王国事务所 <span> / </span><span id="pageCrumb">报名调度</span></div><h1 id="pageTitle">报名调度</h1></div>
+      <div class="head-meta"><span id="toolbarStage"></span><span id="rosterTags" class="tags"></span></div>
+    </header>
+    <section id="rosterModule" class="hidden" aria-label="联盟管理">
+      <section class="panel registry-panel">
+        <div class="panel-head registry-heading"><h2>王国联盟名册</h2><small id="rosterCount"></small></div>
+        <div class="registry-layout">
+          <div class="registry-list-pane">
+            <div class="registry-label">联盟排名</div>
+            <div id="rosterRows" class="roster-list"></div>
+            <button type="button" id="addBtn" class="roster-add">＋ 新增联盟</button>
+          </div>
+          <div class="registry-editor-pane">
+            <form id="allyEditor" autocomplete="off">
+              <h3 id="editTitle" class="registry-edit-title">编辑联盟</h3>
+              <div class="editor-identity" id="editIdentity"></div>
+              <div class="editor-fields">
+                <div class="field"><label for="allyName">联盟名称</label><input id="allyName" maxlength="20" required placeholder="输入联盟名称"></div>
+                <div class="field"><label for="allyRank">联盟排名</label><select id="allyRank"></select></div>
+              </div>
+              <div id="editError" class="editor-error" role="status"></div>
+              <div class="editor-actions"><button class="primary" type="submit" id="editSave">保存修改</button><button type="button" id="editRemove" class="remove-ally">移除联盟</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
   <section id="initModule" class="hidden" aria-label="战果初始化">
     <section class="panel">
-      <div class="panel-head"><h2>建立起始战果</h2><div class="control-row"><label for="initPeriod" class="muted">已结束期数</label><select id="initPeriod"></select></div></div>
-      <div class="panel-body"><p class="module-copy">只填写这一期的实际占领归属。确认后以该期为新起点，自动生成下一期报名。</p></div>
+      <div class="panel-head"><h2>起始期数</h2><div class="control-row"><select id="initPeriod"></select></div></div>
+      
     </section>
     <div class="tables battle-tables" id="initTables"></div>
     <div class="module-bottom"><span id="initSummary" class="muted"></span><button class="primary" id="confirmInit">确认战果并进入下一期 →</button></div>
@@ -112,20 +574,54 @@ input,select{background:#fffdf5;border:1px solid #d6c6a7;color:var(--ink);border
           <button id="exportOne">导出单盟图片</button>
         </div>
       </div>
-      <div class="panel-body"><div class="instruction-grid" id="instructionGrid"></div></div>
+      <div class="panel-body"><div class="transfer-summary" id="transferSummary"></div><div class="instruction-grid" id="instructionGrid"></div></div>
     </section>
   </section>
   <section id="settleModule" class="hidden" aria-label="本期结算">
     <section class="panel"><div class="panel-head"><h2 id="settleTitle">本期结算</h2><div class="control-row"><label for="settlePeriod" class="muted">结算期数</label><select id="settlePeriod"></select></div></div>
-      <div class="panel-body"><p class="module-copy" id="settleCopy">默认按本期报名占领，只需修改实际战果不同的建筑。</p></div>
+      <div class="panel-body"><p class="module-copy" id="settleCopy">默认报名成功，仅修改实际战果。</p></div>
     </section>
     <div id="settleNotice"></div>
     <div class="tables battle-tables" id="settleTables"></div>
     <div class="module-bottom"><span id="settleSummary" class="muted"></span><button class="primary" id="confirmSettle">确认结算并进入下一期 →</button></div>
   </section>
-  <div class="footer"><span id="localStatus">本机自动保存 · JSON 可跨设备恢复</span><span>4 座要塞 · 12 座遗迹 · 共 8 期</span></div>
-  <div class="author-credit"><p>作者：可爱多</p><p>注：如使用过程中有BUG请联系可爱多</p></div>
+
+  <section id="routeModule" class="hidden" aria-label="行动路线">
+    <section class="panel event-settings">
+      <div class="panel-head"><h2>联盟活动</h2><div class="route-head-tools"><label for="routePeriod">行动期数</label><select id="routePeriod" aria-label="行动期数"></select></div></div>
+      <div class="panel-body event-grid">
+        <div class="event-control"><span class="event-mark" aria-hidden="true">♜</span><div><strong>联盟争霸赛结算</strong><small>11:50 回一盟 · 12:00 结算</small></div></div>
+        <div class="event-control bear-control"><span class="event-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="25" height="25" fill="currentColor"><circle cx="6" cy="9" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="24" cy="12" r="3"/><path d="M7 19C7 15 10 11 14 11S22 15 22 19C22 25 17 23 14 22S7 25 7 19Z"/></svg></span><div class="bear-info"><strong>狩猎巨熊</strong><div class="bear-time"><select id="bearStart" aria-label="狩猎巨熊开始时间"></select><span>—</span><b id="bearEnd"></b></div></div><label class="bear-toggle"><input type="checkbox" id="bearEnabled">启用</label></div>
+      </div>
+    </section>
+    <div class="route-layout">
+      <section class="panel route-inputs">
+        <div class="panel-head"><h2>开放时间录入</h2></div>
+        <div class="panel-body" id="routeInputs"></div>
+      </section>
+      <section class="panel route-preview">
+        <div class="panel-head"><h2>全天行动路线</h2><button class="primary" id="exportRoute">导出行动图片</button></div>
+        <div class="panel-body"><div id="routeStatus" aria-live="polite"></div><div id="routePreview"></div></div>
+      </section>
+    </div>
+  </section>
+  <div class="footer"><span id="localStatus"></span><span>4 座要塞 · 12 座遗迹 · 共 8 期</span></div>
 </main>
+</div>
+<div class="picture-overlay hidden" id="pictureOverlay" role="dialog" aria-modal="true" aria-labelledby="pictureTitle" aria-hidden="true">
+  <section class="picture-dialog">
+    <header class="picture-header"><h2 id="pictureTitle">图片预览</h2><button type="button" id="pictureClose" aria-label="关闭图片预览">关闭 ×</button></header>
+    <div class="picture-tools">
+      <p id="pictureHint" role="status"></p>
+      <div class="picture-buttons">
+        <button type="button" class="primary" id="pictureDownload">下载 PNG</button>
+        <button type="button" class="primary hidden" id="pictureShare">保存 / 分享</button>
+        <button type="button" class="hidden" id="pictureSwitch">长按无效？切换预览方式</button>
+      </div>
+    </div>
+    <div class="picture-scroll"><img id="pictureImage" alt="生成的王国指令图片"></div>
+  </section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 
@@ -137,7 +633,7 @@ const blank=(v="")=>({fort:Array(4).fill(v),ruin:Array(12).fill(v)});
 const copy=o=>JSON.parse(JSON.stringify(o));
 const count=(a,v)=>a.reduce((n,x)=>n+(x===v),0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const freshRecord=()=>({plan:blank(),actual:blank(null),manual:false,settled:false,origin:"plan"});
+const freshRecord=()=>({plan:blank(),actual:blank(null),manual:false,settled:false,origin:"plan",routeTimes:blank(),routeOwners:blank(),routePref:"",routePrefs:{},bearEnabled:true,bearStart:1260});
 function actualOf(r){return Object.fromEntries(TYPES.map(t=>[t,r.plan[t].map((v,i)=>r.actual[t][i]===null?v:r.actual[t][i])]))}
 function recAt(st,p=st.period){return st.records[String(p)]}
 function baseline(st,p=st.period){
@@ -168,6 +664,158 @@ function currentLists(st,id){
     actual:actual[t].flatMap((v,i)=>v===id?[i+1]:[])
   }]));
 }
+
+const ROUTE_SLOTS=[600,720,900,1170,1260], MARCH_MAX=20, HOLD_MIN=30, RETURN_NOON=710;
+function clock(m){return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`}
+function normalSlot(v){
+  if(v==null||v==="")return "";
+  if(typeof v==="number"&&ROUTE_SLOTS.includes(v))return clock(v);
+  const match=String(v).trim().match(/^(\d{1,2})[:.](\d{2})$/);
+  if(!match)return "";
+  const m=Number(match[1])*60+Number(match[2]);
+  return ROUTE_SLOTS.includes(m)?clock(m):"";
+}
+function syncRouteRecord(r){
+  if(!r.routeTimes)r.routeTimes=blank();
+  if(!r.routeOwners)r.routeOwners=blank();
+  for(const t of TYPES)for(let i=0;i<SIZE[t];i++){
+    const id=r.plan[t][i]||"";
+    if(id!==r.routeOwners[t][i]||!id)r.routeTimes[t][i]="";
+    r.routeOwners[t][i]=id;
+  }
+  return r.routeTimes;
+}
+function restoreRouteRecord(rec,raw){
+  rec.routeTimes=blank();rec.routeOwners=copy(rec.plan);
+  // Known record schema; accept a few common direct per-building time maps.
+  const candidates=[raw.routeTimes,raw.actionTimes,raw.actionSlots,raw.slots,raw.times,raw.route?.times,raw.route];
+  const source=candidates.find(v=>v&&TYPES.every(t=>Array.isArray(v[t])&&v[t].length===SIZE[t]));
+  if(!source)return;
+  for(const t of TYPES)for(let i=0;i<SIZE[t];i++){
+    const v=source[t][i];
+    const oldOwner=raw.routeOwners?.[t]?.[i]??(typeof v==="object"&&v!==null?v.owner??v.id??rec.plan[t][i]:rec.plan[t][i]);
+    if(rec.plan[t][i]&&oldOwner===rec.plan[t][i])rec.routeTimes[t][i]=normalSlot(typeof v==="object"&&v!==null?v.time??v.slot:v);
+  }
+}
+function validBearStart(v){
+  return Number.isInteger(v)&&v>=1260&&v<=1300&&(v-1260)%5===0?v:1260;
+}
+function routeData(st){
+  const r=recAt(st),times=syncRouteRecord(r),rank=new Map(st.active.map((id,i)=>[id,i])),main=st.active[0];
+  const globalPref=rank.has(r.routePref)?r.routePref:"",prefs=r.routePrefs||{};
+  const bear=r.bearEnabled!==false,bearStart=validBearStart(r.bearStart),bearEnd=bearStart+30;
+  const buckets=new Map(ROUTE_SLOTS.map(m=>[m,new Map()]));
+  const pending=[],inactive=[],issues=[],cautions=[],rows=[],slots=[];
+  let current=main,scheduled=0;
+  for(const t of TYPES)for(let i=0;i<SIZE[t];i++){
+    const id=r.plan[t][i];if(!id)continue;
+    if(!rank.has(id))inactive.push(`${LABEL[t]}${i+1}号`);
+    const slot=normalSlot(times[t][i]);
+    if(!slot){pending.push(`${LABEL[t]}${i+1}号`);continue}
+    const m=Number(slot.slice(0,2))*60+Number(slot.slice(3)),bucket=buckets.get(m);
+    if(!bucket.has(id))bucket.set(id,{id,fort:[],ruin:[]});
+    bucket.get(id)[t].push(i+1);
+  }
+  function ordered(start){
+    const bucket=buckets.get(start);
+    const choice=prefs[String(start)];
+    const local=rank.has(choice)&&bucket.has(choice)?choice:"";
+    const pref=local||(choice==="auto"?"":bucket.has(globalPref)?globalPref:"");
+    const groups=[...bucket.values()].sort((a,b)=>{
+      if(a.id===b.id)return 0;
+      if(a.id===pref)return -1;if(b.id===pref)return 1;
+      if(start===1260){if(a.id===main)return -1;if(b.id===main)return 1;}
+      else{if(a.id===main)return 1;if(b.id===main)return -1;}
+      if(a.id===current)return -1;if(b.id===current)return 1;
+      return (rank.get(b.id)??-1)-(rank.get(a.id)??-1);
+    });
+    slots.push({start,groups,pref,local});return groups;
+  }
+  // Fit a batch into the available window, preferring easy 30/60-minute
+  // intervals, with 20-minute intervals only when time is tight.
+  // No group is assumed to finish marching sooner than 20 minutes.
+  function fit(groups,earliest,latestStart,preferred=30,lastLimit=Infinity){
+    if(!groups.length)return [];
+    const allowed=[...new Set([preferred,30,20].filter(x=>x<=preferred))].sort((a,b)=>b-a);
+    for(const gap of allowed){
+      const nodes=groups.map((g,i)=>{
+        const time=earliest+i*gap;return{...g,time,kind:"action",capture:time+MARCH_MAX,holdEnd:time+MARCH_MAX+HOLD_MIN};
+      });
+      const last=nodes.at(-1);
+      if(last.time<=latestStart&&last.capture<=lastLimit)return nodes;
+    }
+    return null;
+  }
+  function actions(start,nodes,label=clock(start)+"场"){
+    if(!nodes.length)return;
+    for(const n of nodes){current=n.id;scheduled++;
+      if(n.holdEnd===start+120)cautions.push(`${clock(start)}场 ${nameOf(st,n.id)} 驻防恰好到截止时间，请勿延误。`);
+    }
+    rows.push({kind:"actions",start,label,nodes});
+  }
+  function event(start,kind,end=start){
+    const title=kind==="noonReturn"?(current===main?`${clock(start)} ${nameOf(st,main)}集合`:`${clock(start)} 返回${nameOf(st,main)}`):
+      kind==="noon"?`${clock(start)} 联盟争霸赛结算`:
+      `${clock(start)}—${clock(end)} 狩猎巨熊 · ${nameOf(st,main)}集合`;
+    rows.push({kind:"event",start,label:kind==="bear"?"狩猎巨熊":kind==="noon"?"联盟争霸赛":"回盟集合",nodes:[{kind,time:start,end,id:main,text:title}]});
+    current=main;
+  }
+  function warn(start,groups){
+    if(groups.length)issues.push(`${clock(start)}场：${groups.map(g=>nameOf(st,g.id)).join("、")} 无法在当前安排下保证30分钟驻防，请人工协调${start===1260&&bear?"或调整巨熊时间":""}。`);
+  }
+  for(const start of ROUTE_SLOTS.slice(0,4)){
+    const groups=ordered(start);
+    const latest=start+120-MARCH_MAX-HOLD_MIN;
+    const limit=start===600?RETURN_NOON-5:start===1170&&bear?bearStart-5:Infinity;
+    let count=groups.length,nodes=null;
+    while(count>=0){
+      nodes=fit(groups.slice(0,count),start,latest,start===600&&count===2?60:30,limit);
+      if(nodes!==null)break;count--;
+    }
+    if(count<groups.length)warn(start,groups.slice(Math.max(0,count)));
+    if(start===720&&nodes?.length)nodes[0].afterNoon=true;
+    actions(start,nodes||[]);
+    if(start===600){event(RETURN_NOON,"noonReturn");event(720,"noon");}
+  }
+  const evening=ordered(1260),latest=1260+120-MARCH_MAX-HOLD_MIN;
+  if(!bear){
+    let n=evening.length,nodes=null;
+    while(n>=0){nodes=fit(evening.slice(0,n),1260,latest);if(nodes!==null)break;n--}
+    actions(1260,nodes||[]);if(n<evening.length)warn(1260,evening.slice(Math.max(0,n)));
+  }else{
+    // The 21:00 session may be split around bear. Prefer either all tasks
+    // after the hunt, or BIG alone before a late hunt, as agreed.
+    // Explicit per-slot priority remains the first action if it is feasible.
+    function trySplit(groups){
+      const n=groups.length,firstMain=groups[0]?.id===main;
+      const order=[];
+      if(firstMain&&bearStart>=1290)order.push(1,0);
+      else{order.push(0);if(firstMain)order.push(1);}
+      for(let i=1;i<=n;i++)if(!order.includes(i))order.push(i);
+      for(const k of order){
+        if(k>n)continue;
+        const before=groups.slice(0,k),after=groups.slice(k);
+        const last=before.at(-1),limit=bearStart-(last&&last.id!==main?5:0);
+        const a=fit(before,1260,latest,30,limit);
+        const b=fit(after,bearEnd,latest,30);
+        if(a!==null&&b!==null)return {before:a,after:b};
+      }
+      return null;
+    }
+    let n=evening.length,solution=null;
+    while(n>=0){solution=trySplit(evening.slice(0,n));if(solution)break;n--}
+    actions(1260,solution?.before||[],"21:00场 · 巨熊前");
+    event(bearStart,"bear",bearEnd);
+    actions(1260,solution?.after||[],"21:00场 · 巨熊后");
+    if(n<evening.length)warn(1260,evening.slice(Math.max(0,n)));
+  }
+  return {rows,slots,pending,inactive,issues,cautions,main,globalPref,bear,bearStart,bearEnd,scheduled};
+}
+function nodeText(st,n){
+  if(n.text)return n.text;
+  return (n.afterNoon?"结算后":clock(n.time))+" "+nameOf(st,n.id);
+}
+
 function allocateType(prev,ids,strategy){
   const n=prev.length,out=Array(n).fill(""),rank=new Map(ids.map((id,i)=>[id,i]));
   const caps=ids.map(id=>Math.min(n,count(prev,id)+1));
@@ -209,13 +857,14 @@ function allocate(st){
   const r=recAt(st),prev=baseline(st);
   if(!r||r.settled||!prev.ready)return false;
   r.plan=Object.fromEntries(TYPES.map(t=>[t,allocateType(prev.actual[t],st.active,st.strategy)]));
+  syncRouteRecord(r);
   r.actual=blank(null);r.manual=false;
   if(st.settleDraft?.period===st.period)st.settleDraft=null;
   return true;
 }
 function newBase(catalog,active){
   return{version:VERSION,format:FORMAT,battleSync:"linked",workflow:WORKFLOW,
-    kingdom:"185区奔奔王国",strategy:"strict",period:1,anchor:0,nextId:5,
+    kingdom:"185区",strategy:"strict",period:1,anchor:0,nextId:5,
     catalog,active,records:{"1":freshRecord()},view:"schedule",initDraft:null,settleDraft:null};
 }
 function createState(){
@@ -244,7 +893,7 @@ function commitSettlement(st,result){
   }
   // Positive capture establishes registration. A lost battle never erases a registration.
   for(const t of TYPES)result[t].forEach((id,i)=>{if(id)r.plan[t][i]=id});
-  r.actual=copy(result);r.settled=true;r.manual=true;
+  syncRouteRecord(r);r.actual=copy(result);r.settled=true;r.manual=true;
   for(const k of Object.keys(st.records))if(Number(k)>p)delete st.records[k];
   st.settleDraft=null;
   if(p<8)openPlan(st,p+1);
@@ -312,12 +961,19 @@ function importCheck(raw){
       settled:r.settled===true,origin:r.origin==="initial"?"initial":"plan"};
     if(raw.battleSync!=="linked")for(const t of TYPES)rec.actual[t].forEach((id,i)=>{if(id)rec.plan[t][i]=id});
     if(rec.settled)rec.actual=actualOf(rec);
+    restoreRouteRecord(rec,r);
+    const pref=r.routePref??raw.routePref;
+    const prefs=r.routePrefs??raw.routePrefs??{};
+    rec.routePref=raw.active.includes(pref)?pref:"";
+    rec.routePrefs=Object.fromEntries(ROUTE_SLOTS.filter(m=>prefs[String(m)]==="auto"||raw.active.includes(prefs[String(m)])).map(m=>[String(m),prefs[String(m)]]));
+    rec.bearEnabled=r.bearEnabled!==false;
+    rec.bearStart=validBearStart(r.bearStart);
     records[k]=rec;
   }
   if(!records[String(raw.period)])fail("当前期记录缺失");
   const maxId=Math.max(...catalog.map(a=>Number(a.id.slice(1))));
   const nextId=Number.isInteger(raw.nextId)&&raw.nextId>maxId&&raw.nextId<1e9?raw.nextId:maxId+1;
-  const st={version:VERSION,format:FORMAT,battleSync:"linked",workflow:WORKFLOW,kingdom:raw.kingdom.trim(),
+  const st={version:VERSION,format:FORMAT,battleSync:"linked",workflow:WORKFLOW,kingdom:"185区",
     strategy:raw.strategy,period:raw.period,anchor:0,nextId,catalog,active:raw.active.slice(),records,
     view:"schedule",initDraft:null,settleDraft:null};
   const draft=d=>{
@@ -330,10 +986,11 @@ function importCheck(raw){
     st.anchor=raw.anchor;
     if(st.anchor>0&&(!records[String(st.anchor)]?.settled||records[String(st.anchor)].origin!=="initial"))fail("缺少已确认的起始战果");
     if(Object.keys(records).some(k=>Number(k)<Math.max(1,st.anchor)))fail("存档包含起点之前的期数");
-    st.view=["init","schedule","settle"].includes(raw.view)?raw.view:"schedule";
+    st.view=["init","schedule","settle","route","roster"].includes(raw.view)?raw.view:"schedule";
     st.initDraft=draft(raw.initDraft);st.settleDraft=draft(raw.settleDraft);
     if(st.view==="init"&&!st.initDraft)st.initDraft=makeInitDraft(st,st.period);
     if(st.view==="settle")ensureSettleDraft(st);
+    st.kingdom="185区";
     return st;
   }
   // Legacy V1.0–1.2: earlier periods used "unmodified result = registration".
@@ -370,7 +1027,7 @@ function importCheck(raw){
   return st;
 }
 const $=id=>document.getElementById(id);
-let state=createState(),history=[],storageAvailable=true,toastTimer;
+let state=createState(),history=[],storageAvailable=true,toastTimer,editId=null;
 try{
   const saved=localStorage.getItem(STORAGE);
   if(saved)state=importCheck(JSON.parse(saved));
@@ -378,7 +1035,7 @@ try{
 function saveLocal(){
   try{localStorage.setItem(STORAGE,JSON.stringify(state));storageAvailable=true}
   catch(e){storageAvailable=false}
-  $("localStatus").textContent=storageAvailable?"本机自动保存 · JSON 可跨设备恢复":"浏览器本地保存不可用，请下载 JSON";
+  $("localStatus").textContent=storageAvailable?"":"浏览器本地保存不可用，请下载JSON";
 }
 function snapshot(){history.push(copy(state));if(history.length>40)history.shift()}
 function mutate(fn){snapshot();fn();render();saveLocal()}
@@ -395,7 +1052,7 @@ function confirmReallocation(){
   return (!r.manual&&!dirtyBattle())||confirm("将按已确认的上期战果重新推荐，覆盖本期手动安排及未确认战果草稿。可撤销，是否继续？");
 }
 function chooseReallocation(fn){
-  const can=isOpenPlan();
+  const can=!recAt(state).settled&&baseline(state).ready;
   if(can&&!confirmReallocation())return false;
   mutate(()=>{fn();if(can)allocate(state)});return true;
 }
@@ -416,19 +1073,28 @@ function castleMark(kind="fort"){
 }
 function renderRoster(){
   $("rosterTags").innerHTML=state.active.map((id,i)=>`<span class="tag${i===0?" first":""}"><b>${i+1}</b> ${esc(nameOf(state,id))}</span>`).join("");
-  $("rosterRows").innerHTML=state.active.map((id,i)=>`<article class="ally-row ${i===0?"first-rank":""}">
-    <div class="rank-emblem"><span>${i+1}</span><small>盟</small></div>
-    <div class="ally-fields"><label for="ally-${id}">联盟名称</label><input id="ally-${id}" aria-label="第${i+1}盟名称" data-role="rename" data-id="${id}" maxlength="20" value="${esc(nameOf(state,id))}"></div>
-    <div class="ally-controls"><button data-action="up" data-id="${id}" aria-label="上移${esc(nameOf(state,id))}" ${i===0?"disabled":""}>↑ 上移</button><button data-action="down" data-id="${id}" aria-label="下移${esc(nameOf(state,id))}" ${i===state.active.length-1?"disabled":""}>↓ 下移</button><button class="remove-ally" data-action="delete" data-id="${id}" aria-label="移除${esc(nameOf(state,id))}" ${state.active.length===1?"disabled":""}>移除</button></div>
-    </article>`).join("");
+  if(state.view!=="roster")return;
+  if(editId!==""&&!state.active.includes(editId))editId=state.active[0];
+  $("rosterRows").innerHTML=state.active.map((id,i)=>`<button type="button" class="roster-entry${id===editId?" selected":""}" data-id="${id}" aria-pressed="${id===editId}">
+    <span class="rank-emblem${i===0?" main-rank":""}"><span>${i+1}</span><small>盟</small></span>
+    <span class="roster-entry-name">${esc(nameOf(state,id))}</span><span class="roster-entry-chevron" aria-hidden="true">›</span></button>`).join("");
+  const adding=editId==="",rank=adding?state.active.length:state.active.indexOf(editId);
+  $("editTitle").textContent=adding?"新增联盟":`编辑联盟 · ${nameOf(state,editId)}`;
+  $("editIdentity").innerHTML=`<span class="rank-emblem${rank===0?" main-rank":""}"><span>${rank+1}</span><small>盟</small></span><div><strong>${adding?"新增联盟":esc(nameOf(state,editId))}</strong><small>${rank===0?"主盟":adding?"设置名称和排名":"协作联盟"}</small></div>`;
+  $("allyName").value=adding?"":nameOf(state,editId);
+  $("allyRank").innerHTML=Array.from({length:state.active.length+(adding?1:0)},(_,i)=>`<option value="${i+1}">第 ${i+1} 盟</option>`).join("");
+  $("allyRank").value=String(rank+1);
+  $("editSave").textContent=adding?"确认添加":"保存修改";
+  $("editRemove").classList.toggle("hidden",adding);
+  $("editRemove").disabled=state.active.length<=1;
+  $("editError").textContent="";
 }
-
 function rankLabel(id){const i=state.active.indexOf(id);return i>=0?`${i+1}盟 · ${nameOf(state,id)}`:`${nameOf(state,id)}（已移除）`}
 function buildBattleTables(kind,values){
   const role=kind==="init"?"initActual":"settleActual";
   return TYPES.map(t=>{
-    const rows=values[t].map((v,i)=>`<tr><td>${i+1}号</td><td><select data-role="${role}" data-type="${t}" data-index="${i}" aria-label="${i+1}号${LABEL[t]}实际占领">${actualOpts(v)}</select></td></tr>`).join("");
-    return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}战果</span></h2><small class="quantity">${SIZE[t]} 座</small></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th><th>实际占领联盟</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    const cards=values[t].map((v,i)=>`<label class="time-card"><span class="time-label"><strong>${i+1}号</strong></span><select data-role="${role}" data-type="${t}" data-index="${i}" aria-label="${i+1}号${LABEL[t]}实际占领">${actualOpts(v)}</select></label>`).join("");
+    return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}战果</span></h2></div><div class="battle-grid">${cards}</div></section>`;
   }).join("");
 }
 function resultSummary(v){return `已录入：${v.fort.filter(Boolean).length}座要塞 · ${v.ruin.filter(Boolean).length}座遗迹`}
@@ -445,7 +1111,7 @@ function renderSettle(){
   const r=recAt(state),d=state.settleDraft;
   $("settlePeriod").innerHTML=Object.keys(state.records).map(Number).sort((a,b)=>a-b).map(p=>`<option value="${p}"${p===state.period?" selected":""}>第${p}期${recAt(state,p).settled?"（已结算）":""}</option>`).join("");
   $("settleTitle").textContent=`第${state.period}期 ${r.settled?"战果记录":"本期结算"}`;
-  $("settleCopy").textContent=r.settled?"已确认的实际战果。如需修正，修改后重新确认即可。":"默认按本期报名占领，只修改实际战果不同的建筑。";
+  $("settleCopy").textContent=r.settled?"已确认战果，可修正后重新确认。":"默认报名成功，仅修改实际战果。";
   $("settleNotice").innerHTML=state.period===8&&r.settled?'<div class="notice ok">✓ 第8期战果已确认 · 本轮活动结束</div>':"";
   $("settleTables").innerHTML=buildBattleTables("settle",d.actual);
   $("settleSummary").textContent=resultSummary(d.actual);
@@ -454,43 +1120,87 @@ function renderSettle(){
 }
 function renderTables(){
   const p=state.period,r=recAt(state),prev=baseline(state);
-  if(!prev.ready){
-    $("tables").innerHTML=TYPES.map(t=>{
-      const source=r.settled?actualOf(r)[t]:r.plan[t];
-      return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}${r.settled?"战果":"已有报名"}</span></h2></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th><th>${r.settled?"实际占领":"当前归属"}</th></tr></thead><tbody>${source.map((id,i)=>`<tr><td>${i+1}号</td><td class="locked-plan">${esc(id?nameOf(state,id):"—")}</td></tr>`).join("")}</tbody></table></div></section>`;
-    }).join("");return;
-  }
   $("tables").innerHTML=TYPES.map(t=>{
-    let rows="";
-    for(let i=0;i<SIZE[t];i++){
-      const v=r.plan[t][i],old=prev.actual[t][i];
-      let status="不报名",cls="none";
-      if(v===old&&v){status="自动保留";cls="keep"}
-      else if(v!==old&&old&&v){status="联盟交接";cls="transfer"}
-      else if(v!==old&&old&&!v){status="取消报名";cls="cancel"}
-      else if(v!==old&&v){status="新增报名";cls="add"}
-      const currentClass=v!==old?(v?"new-cell":"removed-cell"):"";
-      const oldClass=old&&old!==v?"old-loss":"";
-      const previous=p===1?"":`<td class="previous ${oldClass}">${esc(old?nameOf(state,old):"—")}</td>`;
-      const plan=r.settled?`<span class="locked-plan">${esc(v?nameOf(state,v):"—")}</span>`:`<select data-role="plan" data-type="${t}" data-index="${i}" aria-label="本期${i+1}号${LABEL[t]}报名">${planOpts(v)}</select>`;
-      rows+=`<tr><td>${i+1}号</td>${previous}<td class="${currentClass}">${plan}</td><td><span class="change ${cls}">${status}</span></td></tr>`;
-    }
-    return `<section class="panel"><div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}报名</span></h2><small class="quantity">${SIZE[t]} 座</small></div><div class="tablewrap"><table class="allocation"><thead><tr><th>编号</th>${p===1?"":`<th>第${p-1}期占领</th>`}<th>本期报名</th><th>报名操作</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    const cards=r.plan[t].map((v,i)=>{
+      const old=prev.actual[t][i],first=p===1,known=prev.ready;
+      const id=!known&&r.settled?actualOf(r)[t][i]:v;
+      const locked=r.settled||!known;
+      let status="",cls="none";
+      if(known){
+        if(v&&old===v){status="自动保留";cls="keep"}
+        else if(old&&v&&old!==v){status="联盟交接";cls="transfer"}
+        else if(old&&!v){status="取消报名";cls="cancel"}
+        else if(v){status="新增报名";cls="add"}
+        else status="不报名";
+      }
+      const plan=locked
+        ?`<span class="plan-value">${esc(id?nameOf(state,id):"—")}</span>`
+        :`<select class="plan-select" data-role="plan" data-type="${t}" data-index="${i}" aria-label="${i+1}号${LABEL[t]}本期报名">${planOpts(v)}</select>`;
+      const compare=!first&&known
+        ?`<div class="assignment-compare ${cls}">
+            <div class="assignment-col old">
+              <span class="assignment-label">上期</span>
+              <span class="assignment-name ${old&&v!==old?"leaving":""}">${esc(old?nameOf(state,old):"—")}</span>
+            </div>
+            <span class="assignment-arrow">→</span>
+            <div class="assignment-col new">
+              <span class="assignment-label">本期</span>
+              <div class="plan-control">${plan}</div>
+            </div>
+          </div>`
+        :`<div class="assignment-solo"><span class="assignment-label">本期</span><div class="plan-control">${plan}</div></div>`;
+      const tip=cls==="transfer"
+        ?`<div class="transfer-tip">交接提示：<b>${esc(nameOf(state,old))}</b> → <b>${esc(v?nameOf(state,v):"待定")}</b></div>`
+        :"";
+      return `<article class="building-card ${cls}">
+        <div class="building-top">
+          <strong>${i+1}号</strong>
+          ${status?`<span class="plan-status ${cls}">${status}</span>`:""}
+        </div>
+        ${compare}
+        ${tip}
+      </article>`;
+    }).join("");
+    return `<section class="panel buildings-panel">
+      <div class="panel-head"><h2 class="building-heading">${castleMark(t)}<span>${LABEL[t]}${!prev.ready&&r.settled?"战果":"报名"}</span></h2><span class="quantity">${SIZE[t]} 座</span></div>
+      <div class="building-grid">${cards}</div>
+    </section>`;
   }).join("");
 }
 function renderInstructions(){
   const prev=baseline(state),r=recAt(state),panel=$("instructionGrid").closest(".instructions");
   panel.classList.toggle("hidden",!prev.ready);
-  if(!prev.ready){$("instructionGrid").innerHTML="";return}
+  if(!prev.ready){$("instructionGrid").innerHTML="";$("transferSummary").innerHTML="";return}
   const ids=instructionIds(state);
   $("instructionSubtitle").textContent=state.period===1?"第1期 · 首次报名":`依据第${prev.period}期已确认战果 · 第${state.period}期报名`;
   const selected=$("exportAlliance").value;
   $("exportAlliance").innerHTML=ids.map(id=>`<option value="${esc(id)}">${esc(rankLabel(id))}</option>`).join("");
   if(ids.includes(selected))$("exportAlliance").value=selected;
+  const transfers=[];
+  for(const t of TYPES){
+    r.plan[t].forEach((id,i)=>{
+      const old=prev.actual[t][i];
+      if(old&&id&&old!==id){
+        transfers.push({type:t,no:i+1,from:old,to:id});
+      }
+    });
+  }
+  $("transferSummary").innerHTML=transfers.length
+    ? `<div class="transfer-summary-box">
+         <div class="transfer-summary-title">重点交接提醒</div>
+         <div class="transfer-summary-list">${transfers.map(x=>`<div class="transfer-chip"><span class="transfer-chip-type">${LABEL[x.type]}${x.no}号</span><span class="transfer-chip-flow">${esc(nameOf(state,x.from))} → ${esc(nameOf(state,x.to))}</span></div>`).join("")}</div>
+       </div>`
+    : "";
   $("instructionGrid").innerHTML=ids.map(id=>{
     const d=instructionFor(state,id),rank=state.active.indexOf(id),hasAction=TYPES.some(t=>d[t].cancel.length||d[t].add.length);
     const rows=TYPES.map(t=>`<tr><td>${LABEL[t]}</td>${["cancel","add","keep"].map(k=>`<td class="${d[t][k].length?k:"empty"}">${esc(listText(d[t][k]))}</td>`).join("")}</tr>`).join("");
-    return `<article class="ally-card"><div class="ally-card-title ${rank===0?"first":rank<0?"retired":""}"><span>${esc(rankLabel(id))}</span><span class="suffix">${r.settled?"历史指令":hasAction?"需操作":"无需手动操作"}</span></div><table class="actions"><thead><tr><th>类型</th><th class="cancel-head">取消报名</th><th class="add-head">新增报名</th><th>自动保留</th></tr></thead><tbody>${rows}</tbody></table></article>`;
+    return `<article class="ally-card ${hasAction?"active":""}">
+      <div class="ally-card-title ${rank===0?"first":rank<0?"retired":""}"><span>${esc(rankLabel(id))}</span><span class="suffix">${r.settled?"历史指令":hasAction?"需操作":"无需手动操作"}</span></div>
+      <table class="actions">
+        <thead><tr><th>类型</th><th class="cancel-head">取消报名</th><th class="add-head">新增报名</th><th>自动保留</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </article>`;
   }).join("");
 }
 function renderSchedule(){
@@ -516,19 +1226,23 @@ function renderSchedule(){
 }
 function render(){
   const r=recAt(state);
-  $("brand").textContent=state.kingdom;
+  state.kingdom="185区";$("brand").textContent=state.kingdom;
   const shown=state.view==="init"?(state.initDraft?.period||state.period):state.period;
   $("periodChip").textContent=`第 ${shown} / 8 期`;
   $("toolbarStage").textContent=state.anchor?`起始战果：第${state.anchor}期${r.settled&&state.period===8?" · 已结束":""}`:"";
-  $("kingdom").value=state.kingdom;$("undoBtn").disabled=history.length===0;
+  $("undoBtn").disabled=history.length===0;
   document.querySelectorAll(".module-tab").forEach(el=>{
     const active=el.dataset.view===state.view;el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active));
   });
-  for(const [v,id] of [["init","initModule"],["schedule","scheduleModule"],["settle","settleModule"]])$(id).classList.toggle("hidden",state.view!==v);
+  for(const [v,id] of [["init","initModule"],["schedule","scheduleModule"],["settle","settleModule"],["route","routeModule"],["roster","rosterModule"]])$(id).classList.toggle("hidden",state.view!==v);
   renderRoster();
   if(state.view==="init")renderInit();
   else if(state.view==="settle")renderSettle();
-  else renderSchedule();
+  else if(state.view==="route")renderRoute();
+  else if(state.view!=="roster")renderSchedule();
+  const title={roster:"联盟管理",init:"战果初始化",schedule:"报名调度",settle:"本期结算",route:"行动路线"}[state.view];
+  $("pageTitle").textContent=title;$("pageCrumb").textContent=title;
+  $("rosterCount").textContent=`${state.active.length} 个联盟`;
 }
 function setView(view){
   state.view=view;
@@ -537,13 +1251,10 @@ function setView(view){
 }
 document.querySelectorAll(".module-tab").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.view;if(v===state.view)return;
+  if(state.view==="roster"&&editorDirty()&&!confirm("当前联盟修改尚未保存，放弃修改？"))return;
   mutate(()=>setView(v));
 }));
 $("initPeriod").innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}">第${i+1}期</option>`).join("");
-$("kingdom").addEventListener("change",e=>{
-  const v=e.target.value.trim();if(!v){e.target.value=state.kingdom;return}
-  if(v!==state.kingdom)mutate(()=>state.kingdom=v);
-});
 $("initPeriod").addEventListener("change",e=>{
   const p=Number(e.target.value);
   if(state.initDraft.dirty&&!confirm("切换初始化期数将清除当前未确认的战果草稿，继续？")){e.target.value=String(state.initDraft.period);return;}
@@ -616,55 +1327,148 @@ $("notice").addEventListener("click",e=>{
 $("undoBtn").addEventListener("click",()=>{
   if(!history.length)return;state=history.pop();render();saveLocal();toast("已撤销上一步");
 });
-function addAlliance(){
-  const v=$("newAlliance").value.trim();
-  if(!v){toast("请输入联盟名称",true);return}
-  if(v.length>20){toast("联盟名称最多20个字符",true);return}
-  if(state.active.length>=64){toast("最多支持64个当前联盟",true);return}
-  const found=state.catalog.find(a=>a.name.toLocaleLowerCase()===v.toLocaleLowerCase());
-  if(found&&state.active.includes(found.id)){toast("该联盟已存在",true);return}
-  if(!found&&(state.catalog.length>=500||state.nextId>=1e9)){toast("历史联盟数量已达上限",true);return}
-  if(chooseReallocation(()=>{
-    if(found)state.active.push(found.id);
-    else{const a={id:"a"+state.nextId++,name:v};state.catalog.push(a);state.active.push(a.id)}
-  })){$("newAlliance").value="";toast("联盟已添加")}
+function editorError(msg){$("editError").textContent=msg;toast(msg,true)}
+function editorDirty(){
+  if(editId===null)return false;
+  if(editId==="")return !!$("allyName").value.trim();
+  return state.active.includes(editId)&&($("allyName").value.trim()!==nameOf(state,editId)||Number($("allyRank").value)!==state.active.indexOf(editId)+1);
 }
-$("addBtn").addEventListener("click",addAlliance);
-$("newAlliance").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addAlliance()}});
-$("rosterRows").addEventListener("change",e=>{
-  if(e.target.dataset.role!=="rename")return;
-  const id=e.target.dataset.id,v=e.target.value.trim(),a=state.catalog.find(x=>x.id===id);
-  if(!a)return;
-  if(!v||v.length>20||state.catalog.some(x=>x.id!==id&&x.name.toLocaleLowerCase()===v.toLocaleLowerCase())){
-    toast("联盟名称不能为空或重复",true);e.target.value=a.name;return
-  }
-  if(v!==a.name)mutate(()=>a.name=v);
-});
+function selectEditor(id){
+  if(id===editId)return;
+  if(editorDirty()&&!confirm("当前联盟修改尚未保存，放弃修改？"))return;
+  editId=id;renderRoster();
+  if(id==="")$("allyName").focus();
+}
 $("rosterRows").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-action]");if(!b)return;
-  const id=b.dataset.id,i=state.active.indexOf(id),action=b.dataset.action;
-  if(i<0)return;
-  if(action==="delete"){
-    if(state.active.length<=1)return;
-    if(!confirm(`移除 ${nameOf(state,id)}？历史战果与取消报名指令仍会保留。`))return;
-    chooseReallocation(()=>{state.active=state.active.filter(x=>x!==id)});
-  }else{
-    const j=i+(action==="up"?-1:1);
-    if(j<0||j>=state.active.length)return;
-    chooseReallocation(()=>{[state.active[i],state.active[j]]=[state.active[j],state.active[i]]});
+  const b=e.target.closest("button[data-id]");if(b&&state.active.includes(b.dataset.id))selectEditor(b.dataset.id);
+});
+$("addBtn").addEventListener("click",()=>selectEditor(""));
+$("allyEditor").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("allyName").value.trim(),rank=Number($("allyRank").value),adding=editId==="";
+  if(!v||v.length>20){editorError("请输入1至20个字符的联盟名称");return}
+  if(!Number.isInteger(rank)||rank<1||rank>state.active.length+(adding?1:0)){editorError("盟排无效");return}
+  const found=state.catalog.find(a=>a.name.toLocaleLowerCase()===v.toLocaleLowerCase()&&a.id!==editId);
+  if(found&&(!adding||state.active.includes(found.id))){editorError("联盟名称已存在");return}
+  if(adding&&(state.active.length>=64||(!found&&(state.catalog.length>=500||state.nextId>=1e9)))){editorError("联盟数量已达上限");return}
+  if(adding){
+    if(chooseReallocation(()=>{
+      let id;
+      if(found)id=found.id;
+      else{id="a"+state.nextId++;state.catalog.push({id,name:v})}
+      state.active.splice(rank-1,0,id);editId=id;
+    }))toast("联盟已添加");
+    return;
   }
+  const id=editId,a=state.catalog.find(x=>x.id===id),oldRank=state.active.indexOf(id);
+  if(!a||oldRank<0)return;
+  if(oldRank===rank-1){
+    if(a.name!==v){mutate(()=>{a.name=v});toast("联盟名称已更新")}
+    else toast("暂无修改");
+  }else if(chooseReallocation(()=>{
+    a.name=v;state.active.splice(oldRank,1);state.active.splice(rank-1,0,id);
+  }))toast("联盟修改已保存");
+});
+$("editRemove").addEventListener("click",()=>{
+  const id=editId;if(!state.active.includes(id)||state.active.length<=1)return;
+  const index=state.active.indexOf(id);
+  if(!confirm(`移除 ${nameOf(state,id)}？历史战果与取消报名指令仍会保留。`))return;
+  if(chooseReallocation(()=>{
+    state.active=state.active.filter(x=>x!==id);
+    for(const r of Object.values(state.records)){
+      if(r.routePref===id)r.routePref="";
+      for(const m of ROUTE_SLOTS)if(r.routePrefs?.[String(m)]===id)delete r.routePrefs[String(m)];
+    }
+    editId=state.active[Math.min(index,state.active.length-1)];
+  }))toast("联盟已移除");
 });
 $("tables").addEventListener("change",e=>{
   const t=e.target.dataset.type,i=Number(e.target.dataset.index),v=e.target.value,r=recAt(state);
   if(e.target.dataset.role!=="plan"||!isOpenPlan()||!TYPES.includes(t)||!Number.isInteger(i)||i<0||i>=SIZE[t])return;
   if(dirtyBattle()&&!confirm("修改报名将清除本期未确认的战果草稿，继续？")){e.target.value=r.plan[t][i];return}
-  mutate(()=>{r.plan[t][i]=v;r.manual=true;r.actual=blank(null);if(state.settleDraft?.period===state.period)state.settleDraft=null});
+  mutate(()=>{r.plan[t][i]=v;syncRouteRecord(r);r.manual=true;r.actual=blank(null);if(state.settleDraft?.period===state.period)state.settleDraft=null});
 });
 function filename(s){return s.replace(/[\\/:*?"<>|\u0000-\u001F]/g,"_").slice(0,80)}
 function download(blob,name){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
+const inWeChat=/MicroMessenger/i.test(navigator.userAgent);
+const imagePreviewPreferred=()=>inWeChat||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia("(max-width:760px)").matches||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let pictureState=null,pictureSerial=0,pictureFocus=null;
+function readImageURL(blob){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error("图片读取失败"));reader.readAsDataURL(blob);
+  });
+}
+function closePicture(){
+  pictureSerial++;
+  $("pictureOverlay").classList.add("hidden");$("pictureOverlay").setAttribute("aria-hidden","true");
+  $("pictureImage").removeAttribute("src");document.body.classList.remove("picture-open");
+  if(pictureState?.objectURL)URL.revokeObjectURL(pictureState.objectURL);
+  pictureState=null;
+  if(pictureFocus?.isConnected)pictureFocus.focus();pictureFocus=null;
+}
+function shareableFile(blob,name){
+  try{
+    const file=new File([blob],name,{type:"image/png"});
+    return typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})?file:null;
+  }catch(e){return null}
+}
+async function showPicture(blob,name){
+  if(pictureState)closePicture();
+  const serial=++pictureSerial;
+  const focus=document.activeElement;
+  // Data URLs are tried first in embedded browsers; a Blob URL is available
+  // as a second local preview mode. Neither is guaranteed to be saveable in
+  // every WeChat version, and no user image is sent over the network.
+  const dataURL=await readImageURL(blob);
+  if(serial!==pictureSerial)return;
+  const objectURL=URL.createObjectURL(blob);
+  pictureState={blob,name,dataURL,objectURL,mode:inWeChat?"data":"blob",shareFile:shareableFile(blob,name)};
+  pictureFocus=focus;
+  $("pictureTitle").textContent=name.replace(/\.png$/i,"");
+  $("pictureHint").textContent=inWeChat?"长按下方图片，选择保存图片。若没有保存选项，可尝试切换预览方式，或截图 / 在外部浏览器打开。":"长按图片保存，或使用下方按钮下载原图。";
+  $("pictureImage").src=pictureState.mode==="data"?dataURL:objectURL;
+  $("pictureImage").alt=name.replace(/\.png$/i,"");
+  $("pictureDownload").classList.toggle("hidden",inWeChat);
+  $("pictureShare").classList.toggle("hidden",!pictureState.shareFile);
+  $("pictureSwitch").classList.toggle("hidden",!inWeChat);
+  $("pictureSwitch").textContent="长按无效？切换预览方式";
+  $("pictureOverlay").classList.remove("hidden");$("pictureOverlay").setAttribute("aria-hidden","false");
+  document.body.classList.add("picture-open");$("pictureOverlay").querySelector(".picture-scroll").scrollTop=0;
+  $("pictureClose").focus();
+}
+async function deliverImage(blob,name){
+  if(!blob){toast("图片生成失败，请重试",true);return}
+  try{
+    if(imagePreviewPreferred())await showPicture(blob,name);
+    else download(blob,name);
+  }catch(e){toast("图片处理失败："+e.message,true)}
+}
+$("pictureClose").addEventListener("click",closePicture);
+$("pictureOverlay").addEventListener("click",e=>{if(e.target===$("pictureOverlay"))closePicture()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pictureOverlay").classList.contains("hidden")){e.preventDefault();closePicture()}});
+$("pictureDownload").addEventListener("click",()=>{if(pictureState)download(pictureState.blob,pictureState.name)});
+$("pictureSwitch").addEventListener("click",()=>{
+  if(!pictureState)return;
+  pictureState.mode=pictureState.mode==="data"?"blob":"data";
+  $("pictureImage").src=pictureState.mode==="data"?pictureState.dataURL:pictureState.objectURL;
+  $("pictureHint").textContent="已切换预览方式，请重新长按图片尝试保存；如仍不可用，请截图或使用外部浏览器。";
+  $("pictureSwitch").textContent="切换回另一种预览方式";
+});
+$("pictureShare").addEventListener("click",async()=>{
+  const file=pictureState?.shareFile;if(!file)return;
+  try{await navigator.share({files:[file],title:"185区指令图片"})}catch(e){if(e.name!=="AbortError")toast("当前浏览器无法分享该图片，可尝试长按保存或下载",true)}
+});
+function exportButtonLabels(){
+  const preview=imagePreviewPreferred();
+  $("exportAll").textContent=preview?"预览全区图片":"导出全区图片";
+  $("exportOne").textContent=preview?"预览单盟图片":"导出单盟图片";
+  $("exportRoute").textContent=preview?"预览行动图片":"导出行动图片";
+}
+window.addEventListener("resize",exportButtonLabels,{passive:true});
 
 $("saveBtn").addEventListener("click",()=>{
   download(new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"}),`${filename(state.kingdom)}_第${state.period}期_报名存档.json`);
@@ -832,13 +1636,145 @@ function exportImage(one){
     const exportName=`${filename(state.kingdom)}_第${state.period}期_${one?filename(nameOf(state,ids[0])):"全区"}_报名指令.png`;
     canvas.toBlob(blob=>{
       if(!blob){toast("图片生成失败，请尝试单盟导出",true);return}
-      download(blob,exportName);toast("报名指令图片已生成");
+      deliverImage(blob,exportName);
     },"image/png");
   }catch(e){toast("图片生成失败："+e.message,true)}
 }
 $("exportAll").addEventListener("click",()=>exportImage(false));
 $("exportOne").addEventListener("click",()=>exportImage(true));
-render();saveLocal();
+
+function renderRoute(){
+  const r=recAt(state),times=syncRouteRecord(r),data=routeData(state);
+  $("routePeriod").innerHTML=Object.keys(state.records).map(Number).sort((a,b)=>a-b).map(p=>`<option value="${p}"${p===state.period?" selected":""}>第${p}期</option>`).join("");
+  $("bearEnabled").checked=data.bear;
+  $("bearStart").innerHTML=Array.from({length:9},(_,i)=>1260+5*i).map(m=>`<option value="${m}"${m===data.bearStart?" selected":""}>${clock(m)}</option>`).join("");
+  $("bearStart").disabled=!data.bear;
+  $("bearEnd").textContent=data.bear?clock(data.bearEnd):"未启用";
+  const timeBlocks=TYPES.filter(t=>r.plan[t].some(Boolean)).map(t=>`<section class="time-block"><h3>${castleMark(t)}${LABEL[t]}</h3><div class="time-grid">${r.plan[t].map((id,i)=>{
+    if(!id)return "";
+    const v=times[t][i],label=nameOf(state,id);
+    return `<label class="time-card ${v?"":"pending"}"><span class="time-label"><strong>${i+1}号</strong><b title="${esc(label)}">${esc(label)}</b></span><select data-type="${t}" data-index="${i}" aria-label="${i+1}号${LABEL[t]}开放时间"><option value=""${!v?" selected":""}>待公布</option>${ROUTE_SLOTS.map(m=>`<option value="${clock(m)}"${v===clock(m)?" selected":""}>${clock(m)}</option>`).join("")}</select></label>`;
+  }).join("")}</div></section>`).join("")||'<p class="empty-note">本期暂无报名建筑</p>';
+  const prefPanel=`<section class="time-block route-priority-panel">
+    <h3>同档优先顺序</h3><div class="route-priority-grid">
+      <label class="time-card"><span class="time-label">默认优先</span><select id="routePriorityGlobal" aria-label="默认优先联盟"><option value="">自动推荐</option>${state.active.map(id=>`<option value="${esc(id)}"${data.globalPref===id?" selected":""}>${esc(nameOf(state,id))} 优先</option>`).join("")}</select></label>
+      ${data.slots.map(slot=>{
+        const ids=state.active.filter(id=>slot.groups.some(g=>g.id===id));
+        const chosen=r.routePrefs?.[String(slot.start)];
+        return `<label class="time-card"><span class="time-label">${clock(slot.start)} 场</span><select data-route-slot="${slot.start}" aria-label="${clock(slot.start)}场优先联盟"${ids.length<2?" disabled":""}><option value="">跟随默认</option>${data.globalPref||chosen==="auto"?`<option value="auto"${chosen==="auto"?" selected":""}>自动推荐</option>`:""}${ids.map(id=>`<option value="${id}"${chosen===id?" selected":""}>${esc(nameOf(state,id))} 优先</option>`).join("")}</select></label>`;
+      }).join("")}
+    </div></section>`;
+  $("routeInputs").innerHTML=timeBlocks+prefPanel;
+  $("routePreview").innerHTML=data.rows.map(row=>row.kind==="event"
+    ?`<article class="route-event-row ${row.nodes[0].kind}"><span class="event-tick" aria-hidden="true">${row.nodes[0].kind==="bear"?"✦":row.nodes[0].kind==="noon"?"♜":"↪"}</span><strong>${esc(nodeText(state,row.nodes[0]))}</strong></article>`
+    :`<article class="route-row"><div class="route-row-title">${esc(row.label)}</div><div class="route-line">${row.nodes.map((n,i)=>`${i?'<span class="route-arrow">→</span>':""}<span class="route-node">${esc(nodeText(state,n))}</span>`).join("")}</div></article>`).join("");
+  const planIssues=!r.settled&&baseline(state).ready?validation(state):[];
+  const warnings=[
+    ...planIssues,
+    ...(data.pending.length?[`${data.pending.length}座建筑待录入开放时间`]:[]),
+    ...(data.inactive.length?[`报名含已移除联盟，请调整`]:[]),
+    ...data.issues
+  ];
+  $("routeStatus").innerHTML=(warnings.length?`<div class="notice ${data.issues.length||data.inactive.length||planIssues.length?"error":"warning"}">${warnings.map(esc).join("；")}</div>`:"")+(data.cautions.length?`<div class="notice warning">${data.cautions.map(esc).join("；")}</div>`:"");
+  $("exportRoute").disabled=!!warnings.length||!data.scheduled;
+}
+$("routePeriod").addEventListener("change",e=>{
+  const p=Number(e.target.value);if(recAt(state,p))mutate(()=>{state.period=p;state.view="route"});
+});
+$("bearEnabled").addEventListener("change",e=>{
+  const v=e.target.checked;mutate(()=>{recAt(state).bearEnabled=v});
+});
+$("bearStart").addEventListener("change",e=>{
+  const v=validBearStart(Number(e.target.value));mutate(()=>{recAt(state).bearStart=v});
+});
+$("routeInputs").addEventListener("change",e=>{
+  const target=e.target,r=recAt(state);
+  if(target.matches("select[data-route-slot]")){
+    const slot=String(target.dataset.routeSlot),v=target.value;
+    if(!ROUTE_SLOTS.includes(Number(slot)))return;
+    mutate(()=>{
+      if(!r.routePrefs)r.routePrefs={};
+      if(v==="auto"||state.active.includes(v))r.routePrefs[slot]=v;
+      else delete r.routePrefs[slot];
+    });
+    return;
+  }
+  if(target.id==="routePriorityGlobal"){
+    const v=target.value;mutate(()=>{r.routePref=state.active.includes(v)?v:""});return;
+  }
+  if(!target.matches("select[data-type]"))return;
+  const t=target.dataset.type,i=Number(target.dataset.index);
+  if(!TYPES.includes(t)||!Number.isInteger(i)||i<0||i>=SIZE[t]||!r.plan[t][i])return;
+  const v=normalSlot(target.value);mutate(()=>{syncRouteRecord(r);r.routeTimes[t][i]=v});
+});
+function drawRouteImage(data){
+  const W=1080,pad=48,bodyW=W-pad*2,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  if(!ctx)throw Error("浏览器无法创建图片");
+  const top=181;
+  // Exact same nodes and wording as the live preview; no hidden extra return instructions.
+  const rows=data.rows.map(row=>{
+    const event=row.kind==="event",size=event?28:30,max=bodyW-56;
+    font(ctx,size,true);
+    let lines=[],line="";
+    for(const token of row.nodes.map(n=>nodeText(state,n))){
+      const part=line?" → "+token:token;
+      if(line&&ctx.measureText(line+part).width>max){lines.push(line);line="→ "+token}else line+=part;
+      if(ctx.measureText(line).width>max){const split=wrap(ctx,line,max);lines.push(...split.slice(0,-1));line=split.at(-1)}
+    }
+    if(line)lines.push(line);
+    return{row,event,lines,size,h:(event?31:56)+lines.length*44};
+  });
+  font(ctx,19,true);
+  const cautionLines=data.cautions.flatMap(x=>wrap(ctx,x,bodyW-34));
+  const H=top+rows.reduce((n,r)=>n+r.h+9,0)+(cautionLines.length?cautionLines.length*29+30:0)+55;
+  const scale=Math.min(2,Math.sqrt(24e6/(W*H)),15000/H);
+  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);ctx.scale(scale,scale);
+  function txt(t,x,y,size,c,b=false,align="left"){font(ctx,size,b);ctx.fillStyle=c;ctx.textAlign=align;ctx.fillText(t,x,y)}
+  function panel(x,y,w,h,color,border,r=7){
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);
+    ctx.fillStyle=color;ctx.fill();if(border){ctx.strokeStyle=border;ctx.lineWidth=1;ctx.stroke()}
+  }
+  const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#fff5dd");bg.addColorStop(1,"#efe4ca");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#b79a60";ctx.lineWidth=2;ctx.strokeRect(15,15,W-30,H-30);ctx.lineWidth=1;ctx.strokeRect(23,23,W-46,H-46);
+  const header=ctx.createLinearGradient(pad,0,W-pad,0);header.addColorStop(0,"#284a3b");header.addColorStop(.5,"#416849");header.addColorStop(1,"#284a3b");
+  panel(pad,35,bodyW,top-49,header,"#bfa16a",9);
+  // Compact heraldic crest at left, centered main title.
+  const cx=pad+62,cy=91;ctx.beginPath();ctx.moveTo(cx-25,cy-30);ctx.lineTo(cx,cy-34);ctx.lineTo(cx+25,cy-30);ctx.lineTo(cx+25,cy+6);ctx.quadraticCurveTo(cx+21,cy+22,cx,cy+34);ctx.quadraticCurveTo(cx-21,cy+22,cx-25,cy+6);ctx.closePath();ctx.fillStyle="#d9b96f";ctx.fill();ctx.fillStyle="#30523f";ctx.fillRect(cx-15,cy-7,30,23);for(let i=-1;i<=1;i++)ctx.fillRect(cx+i*11-4,cy-15,8,12);ctx.fillStyle="#d9b96f";ctx.fillRect(cx-4,cy+4,8,12);
+  txt(`${state.kingdom} · 第${state.period}期`,W/2,72,23,"#ead299",true,"center");
+  txt("全天行动令",W/2,115,39,"#fff3d2",true,"center");
+  let y=top;
+  for(const item of rows){
+    const {row,event,lines,size,h}=item;
+    if(event){
+      panel(pad,y,bodyW,h,"#f1e3be","#cfb779");
+      lines.forEach((l,i)=>txt(l,pad+27,y+37+i*44,size,"#795b2c",true));
+    }else{
+      txt(row.label,pad+9,y+18,20,"#987940",true);
+      lines.forEach((l,i)=>txt(l,pad+9,y+59+i*44,size,"#33563e",true));
+      ctx.fillStyle="#cdb88c";ctx.fillRect(pad,y+h-2,bodyW,1);
+    }
+    y+=h+9;
+  }
+  if(cautionLines.length){
+    panel(pad,y,bodyW,cautionLines.length*29+18,"#f9ead1","#d4b575");
+    cautionLines.forEach((l,i)=>txt(l,pad+15,y+22+i*29,19,"#8b5d2c",true));
+  }
+  txt("作者：可爱多",W/2,H-32,16,"#967e55",false,"center");
+  return canvas;
+}
+$("exportRoute").addEventListener("click",()=>{
+  const data=routeData(state);
+  const planIssues=!recAt(state).settled&&baseline(state).ready?validation(state):[];
+  if(data.pending.length||data.issues.length||data.inactive.length||!data.scheduled||planIssues.length){toast("请先补全时间并处理路线冲突",true);return}
+  try{
+    drawRouteImage(data).toBlob(blob=>{
+      if(!blob){toast("行动图片生成失败",true);return}
+      deliverImage(blob,`${filename(state.kingdom)}_第${state.period}期_全天行动路线.png`);
+    },"image/png");
+  }catch(e){toast("图片生成失败："+e.message,true)}
+});
+
+render();saveLocal();exportButtonLabels();
 
 </script>
 </body>
